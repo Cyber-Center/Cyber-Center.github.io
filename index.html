@@ -4,460 +4,625 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Complete Cyber Security Course | Cyber Center</title>
-<meta name="description" content="Learn how Facebook, Instagram, TikTok accounts and websites get hacked, and how to protect them. A complete cyber security course from Cyber Center. Limited-time 30% discount.">
+<meta name="description" content="Learn how hackers take over Facebook, Instagram, TikTok accounts and websites, and how to stop them. A complete hands-on cyber security course by Cyber Center. Limited-time 30% discount.">
 <link rel="canonical" href="https://cyber-center.github.io/">
-<meta property="og:title" content="Complete Cyber Security Course | Cyber Center">
-<meta property="og:description" content="Protect your social accounts and websites. Learn cyber security step by step with hands-on labs.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:title" content="Hackers don't ask permission. Learn to stop them.">
+<meta property="og:description" content="The complete cyber security course. Protect your social accounts and websites, recover hacked accounts, and learn ethical hacking in safe labs.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://cyber-center.github.io/">
+<meta property="og:image" content="https://cyber-center.github.io/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0e1620">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hind+Siliguri:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@400;500;700&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --concrete:#e4e8ec; --paper:#f6f7f8; --ink:#0e1620; --muted:#4b5967;
-  --line:#c3cbd3; --klein:#2540ff; --klein-d:#1a30d0; --alert:#c9252d;
-  --display:'Bricolage Grotesque','Hind Siliguri','Segoe UI',system-ui,sans-serif;
-  --body:'IBM Plex Sans','Hind Siliguri','Segoe UI',system-ui,sans-serif;
+  --bg:#080d14; --ink:#0e1620; --panel:#121c28; --panel2:#0b121b; --line:#1f2e3f;
+  --text:#e8f1f7; --muted:#8fa5b8; --cyan:#22d3ee; --mint:#2dd4b0; --red:#ff4d5e; --amber:#ffb020;
+  --grad:linear-gradient(135deg,#22d3ee,#2dd4b0);
+  --display:'Montserrat','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
 }
-html[lang="bn"]{--display:'Hind Siliguri','Bricolage Grotesque',system-ui,sans-serif;--body:'Hind Siliguri','IBM Plex Sans',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:70px}
-body{background:var(--concrete);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
-html[lang="bn"] body{line-height:1.75}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--klein);outline-offset:3px;border-radius:2px}
-.wrap{width:min(1140px,100% - 40px);margin-inline:auto}
+img,svg,canvas{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:3px}
 [hidden]{display:none!important}
-.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:99}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:8px 14px;z-index:99}
 .skip:focus{left:8px}
-.tnum{font-variant-numeric:tabular-nums}
+.mono{font-family:var(--mono)}
 
-/* offer bar */
-.offer{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff}
-.offer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;padding-block:9px;font-size:15px}
-.offer b{font-weight:600}
-.offer .t{font-weight:600;letter-spacing:.02em}
-.codechip{font:600 14px/1 var(--body);border:1.5px dashed #fff;background:transparent;color:#fff;padding:6px 10px;cursor:pointer;border-radius:3px}
-.codechip:hover{background:#fff;color:var(--ink)}
+/* ===== top alert + countdown ===== */
+.alert{background:#1a0d13;border-bottom:1px solid #4a1a24;position:relative;z-index:40}
+.alert .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding-block:9px;font-size:14.5px}
+.alert .msg{display:flex;align-items:center;gap:10px;color:#ffd5d9}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--red);flex:none;animation:pulse 1.3s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,77,94,.7)}70%{box-shadow:0 0 0 9px rgba(255,77,94,0)}100%{box-shadow:0 0 0 0 rgba(255,77,94,0)}}
+.alert .cdm{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff}
+.alert .cdm .t{font-family:var(--mono);color:var(--cyan);font-variant-numeric:tabular-nums}
+.chip{font:700 13px/1 var(--mono);color:var(--ink);background:var(--grad);padding:7px 10px;border:0;border-radius:3px;cursor:pointer}
+.chip:hover{filter:brightness(1.1)}
 
-/* header */
-.top{border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.brand{font:800 21px/1 var(--display);letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand i{width:22px;height:22px;background:var(--ink);display:block;position:relative;flex:none}
-.brand i::after{content:"";position:absolute;inset:6px;background:var(--concrete)}
-.nav{display:flex;gap:24px;font-weight:500;font-size:15px}
-.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-.nav a:hover{border-color:var(--ink)}
-.right{display:flex;gap:10px;align-items:center}
-.lang{display:flex;border:1.5px solid var(--ink);border-radius:3px;overflow:hidden}
-.lang button{font:600 14px/1 var(--body);padding:9px 11px;border:0;background:transparent;cursor:pointer;color:var(--ink)}
-.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+/* ===== header ===== */
+.top{position:sticky;top:0;z-index:35;background:var(--ink);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:10px}
+.logo img{height:40px;width:auto}
+.nav{display:flex;gap:26px;font-weight:500;font-size:15px;color:var(--muted)}
+.nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.nav a:hover{color:var(--text);border-color:var(--cyan)}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:600 16px/1.2 var(--body);padding:15px 22px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer;border-radius:3px;transition:background .15s,color .15s,border-color .15s}
-.btn:hover{background:var(--klein);border-color:var(--klein)}
-.btn.alt{background:transparent;color:var(--ink)}
-.btn.alt:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.btn.blue{background:var(--klein);border-color:var(--klein)}
-.btn.blue:hover{background:var(--klein-d);border-color:var(--klein-d)}
-.btn.sm{padding:11px 16px;font-size:15px}
+/* ===== buttons ===== */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;font:700 16px/1.2 var(--body);padding:15px 24px;border:0;border-radius:4px;background:var(--grad);color:#05222a;text-decoration:none;cursor:pointer;overflow:hidden;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px -6px rgba(34,211,238,.55)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn.ghost{background:transparent;color:var(--text);border:1.5px solid #34506a}
+.btn.ghost::after{display:none}
+.btn.ghost:hover{border-color:var(--cyan);box-shadow:none;background:rgba(34,211,238,.08)}
+.btn.sm{padding:10px 16px;font-size:15px}
+.btn.full{width:100%}
 
-/* hero */
-.hero{padding:64px 0 76px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:52px;align-items:start}
-h1{font:800 clamp(36px,5.6vw,66px)/1.06 var(--display);letter-spacing:-.03em}
-html[lang="bn"] h1{line-height:1.22;letter-spacing:-.01em;font-size:clamp(32px,5vw,58px)}
-.redact{position:relative;display:inline-block;white-space:nowrap}
-.redact::after{content:"";position:absolute;inset:.1em -.06em .04em -.06em;background:var(--ink);transform-origin:right center;animation:declass .8s cubic-bezier(.7,0,.2,1) forwards;animation-delay:.8s}
-@keyframes declass{to{transform:scaleX(0)}}
-.lead{font-size:20px;line-height:1.55;max-width:34em;margin-top:24px;color:#24313e}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.protect{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px;list-style:none}
-.protect li{border:1.5px solid var(--ink);padding:8px 13px;font-weight:600;font-size:15px;border-radius:30px;background:var(--paper)}
+/* ===== hero ===== */
+.hero{position:relative;padding:70px 0 84px;overflow:hidden;border-bottom:1px solid var(--line)}
+#rain{position:absolute;inset:0;width:100%;height:100%;opacity:.5;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 30%,rgba(8,13,20,.2),rgba(8,13,20,.92) 70%),linear-gradient(180deg,transparent 60%,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.kicker{display:inline-flex;align-items:center;gap:10px;font:500 14px/1 var(--mono);color:var(--mint);border:1px solid #1d4a47;background:rgba(45,212,176,.08);padding:9px 13px;border-radius:30px}
+h1{font:900 clamp(40px,6.2vw,78px)/1.0 var(--display);letter-spacing:-.035em;margin-top:22px;position:relative}
+h1 .glitch{position:relative;display:inline-block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .glitch::before,h1 .glitch::after{content:attr(data-t);position:absolute;inset:0;background:inherit;-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0}
+h1 .glitch::before{animation:g1 7s infinite steps(1);transform:translate(-3px,0);filter:drop-shadow(2px 0 var(--red))}
+h1 .glitch::after{animation:g2 7s infinite steps(1);transform:translate(3px,0);filter:drop-shadow(-2px 0 var(--cyan))}
+@keyframes g1{0%,93%,100%{opacity:0;clip-path:inset(0)}94%{opacity:.9;clip-path:inset(10% 0 60% 0)}96%{opacity:.9;clip-path:inset(60% 0 8% 0)}98%{opacity:0}}
+@keyframes g2{0%,94%,100%{opacity:0;clip-path:inset(0)}95%{opacity:.9;clip-path:inset(55% 0 10% 0)}97%{opacity:.9;clip-path:inset(8% 0 62% 0)}99%{opacity:0}}
+.lead{font-size:20px;line-height:1.6;max-width:33em;margin-top:24px;color:#c3d3e0}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cta-row .btn{flex-wrap:wrap;text-align:center;row-gap:2px}.cta-row .btn small{font-weight:500;opacity:.85;font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 38px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line)}
+.facts b{font:800 34px/1 var(--display);letter-spacing:-.02em;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts span{font-size:14px;color:var(--muted)}
 
-.buycard{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--ink);padding:24px 24px 26px;box-shadow:6px 6px 0 var(--ink)}
-.buycard .tag{display:inline-block;background:var(--alert);color:#fff;font:600 13px/1 var(--body);padding:6px 9px;border-radius:2px}
-.buycard h2{font:700 24px/1.2 var(--display);letter-spacing:-.02em;margin-top:12px}
-.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0 6px}
-.cd div{background:var(--ink);color:#fff;text-align:center;padding:10px 4px 8px;border-radius:3px}
-.cd b{display:block;font:800 30px/1 var(--display);font-variant-numeric:tabular-nums}
-.cd span{font-size:12.5px;color:#b9c4ce}
-.cd-note{font-size:14px;color:var(--muted)}
-.price-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:18px}
-.price-line strong{font:800 44px/1 var(--display);letter-spacing:-.03em}
-.price-line s{color:var(--muted);font-size:20px}
-.price-sub{font-size:15px;margin-top:6px}
-.price-sub b{color:var(--alert)}
-.coupon-box{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:15px}
-.buycard .btn.full{width:100%;margin-top:16px}
-.buycard ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
-.buycard li{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
-.buycard li::before{content:"";flex:none;width:9px;height:9px;margin-top:9px;background:var(--klein)}
-.ended .cd{opacity:.45}
+/* terminal */
+.term{background:rgba(7,12,18,.92);border:1px solid #27425a;border-radius:10px;box-shadow:0 0 0 1px rgba(34,211,238,.08),0 30px 80px -20px rgba(34,211,238,.25);overflow:hidden;font-family:var(--mono)}
+.term .bar{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#0c1520;border-bottom:1px solid var(--line)}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#3a4a5b}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:10px;font-size:12.5px;color:var(--muted)}
+.term pre{font:400 13.5px/1.75 var(--mono);padding:18px 18px 20px;min-height:338px;white-space:pre-wrap;word-break:break-word;color:#cfe0ec}
+.term .p{color:var(--mint)}.term .r{color:var(--red);font-weight:700}.term .g{color:var(--mint);font-weight:700}.term .y{color:var(--amber)}.term .m{color:#6f869a}
+.caret{display:inline-block;width:8px;height:15px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.term-note{font-size:13px;color:var(--muted);margin-top:10px;text-align:center}
 
-/* sections */
-section{padding:74px 0}
-.band{background:var(--paper);border-block:1px solid var(--line)}
-h2.sec{font:800 clamp(28px,4vw,44px)/1.1 var(--display);letter-spacing:-.03em;max-width:18em}
-html[lang="bn"] h2.sec{line-height:1.3;letter-spacing:-.01em}
-.sub{color:var(--muted);max-width:42em;margin-top:14px}
+/* ===== ticker ===== */
+.ticker{background:var(--ink);border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:13px 0;position:relative}
+.ticker .lab{position:absolute;left:0;top:0;bottom:0;z-index:2;background:var(--ink);padding:0 16px 0 20px;display:flex;align-items:center;font:500 12.5px var(--mono);color:var(--muted);border-right:1px solid var(--line)}
+.ticker .run{display:inline-block;padding-left:210px;animation:scroll 55s linear infinite}
+.ticker:hover .run{animation-play-state:paused}
+.ticker .run span{font:500 13.5px var(--mono);margin-right:44px}
+.ticker .b{color:var(--red)}.ticker .s{color:var(--mint)}.ticker .a{color:var(--amber)}
+@keyframes scroll{to{transform:translateX(-50%)}}
 
-/* outcomes */
-.out{display:grid;grid-template-columns:repeat(3,1fr);margin-top:40px;border:1px solid var(--ink)}
-.out>div{padding:24px 24px 26px;background:var(--concrete);border-bottom:1px solid var(--ink)}
-.out>div:not(:nth-child(3n+1)){border-left:1px solid var(--ink)}
-.out>div:nth-last-child(-n+3){border-bottom:0}
-.out h3{font:700 20px/1.25 var(--display);letter-spacing:-.015em}
-.out p{color:#2b3846;font-size:15.5px;margin-top:8px}
+/* ===== sections ===== */
+section{padding:84px 0;position:relative}
+.alt{background:var(--panel2);border-block:1px solid var(--line)}
+h2.sec{font:800 clamp(30px,4.2vw,50px)/1.08 var(--display);letter-spacing:-.03em;max-width:17em}
+.tag{font:500 14px/1 var(--mono);color:var(--cyan);display:flex;align-items:center;gap:9px;margin-bottom:16px}
+.tag::before{content:"";width:22px;height:2px;background:var(--cyan)}
+.sub{color:var(--muted);max-width:40em;margin-top:16px;font-size:18px}
 
-/* goals */
-.goals{margin-top:38px;border-top:2px solid var(--ink)}
-.goal{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 30px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
-.goal q{font:600 19px/1.4 var(--display);quotes:none;letter-spacing:-.01em}
-.goal p{color:var(--muted);font-size:15.5px}
-.goal a{font-weight:600;text-decoration:none;border-bottom:2px solid var(--klein)}
+/* boot-in animation */
+.rv{opacity:0}
+.rv.in{animation:boot .55s steps(7) forwards}
+@keyframes boot{0%{opacity:0;filter:brightness(2.4)}30%{opacity:.5}45%{opacity:.15}70%{opacity:.9;filter:brightness(1.4)}100%{opacity:1;filter:none}}
 
-/* curriculum */
-.mods{margin-top:38px;border-top:2px solid var(--ink)}
+/* ===== risk check ===== */
+.quiz{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;margin-top:40px;align-items:start}
+.qs{border:1px solid var(--line);background:var(--ink);border-radius:8px}
+.q{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line);align-items:center}
+.q:last-child{border-bottom:0}
+.q p{font-size:16.5px}
+.yn{display:flex;gap:6px}
+.yn button{font:700 14px var(--body);padding:8px 16px;border:1.5px solid #34506a;background:transparent;color:var(--text);border-radius:4px;cursor:pointer;min-width:58px}
+.yn button:hover{border-color:var(--cyan)}
+.yn button[aria-pressed="true"]{background:var(--grad);color:#05222a;border-color:transparent}
+.gauge{border:1px solid var(--line);background:var(--ink);border-radius:8px;padding:26px;text-align:center;position:sticky;top:96px}
+.gauge svg{width:100%;max-width:300px;margin-inline:auto;overflow:visible}
+.gauge .lvl{font:800 26px/1.1 var(--display);margin-top:6px}
+.gauge p{color:var(--muted);font-size:15.5px;margin:10px auto 18px;max-width:26em}
+.gauge .fine{font-size:13px;margin:14px 0 0}
+#gArc{transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1),stroke .4s}
+
+/* ===== attack path ===== */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.tabs button{font:700 15px var(--body);padding:12px 18px;border:1.5px solid #2a3f54;background:var(--ink);color:var(--muted);border-radius:4px;cursor:pointer}
+.tabs button[aria-selected="true"]{color:#05222a;background:var(--grad);border-color:transparent}
+.flow{margin-top:22px;border:1px solid var(--line);background:var(--ink);border-radius:8px;padding:26px 26px 30px}
+.flow svg{width:100%;height:auto;overflow:visible}
+.node rect{fill:#0b121b;stroke:#2a4157;stroke-width:1.5}
+.node text{fill:#cfe0ec;font:600 13px var(--body);text-anchor:middle}
+.node.bad rect{stroke:var(--red)}
+.node.sh rect{stroke:var(--mint);fill:#0d1f1d}
+.node.sh{animation:shp 2s ease-in-out infinite}
+@keyframes shp{50%{filter:drop-shadow(0 0 10px rgba(45,212,176,.8))}}
+.path{stroke:#2a4157;stroke-width:2;stroke-dasharray:5 6;fill:none}
+.flow .cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.flow h3{font:700 15px var(--mono);margin-bottom:10px}
+.flow .a h3{color:var(--red)}.flow .d h3{color:var(--mint)}
+.flow ol{margin-left:20px;color:#c3d3e0}
+.flow li{margin:5px 0}
+.flow .d p{color:#c3d3e0}
+
+/* ===== outcomes ===== */
+.out{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.card{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:26px 24px 28px;position:relative;transition:border-color .2s,transform .2s,box-shadow .25s}
+.card:hover{border-color:#2f6f86;transform:translateY(-4px);box-shadow:0 16px 40px -18px rgba(34,211,238,.4)}
+.card .ic{width:46px;height:46px;border-radius:8px;background:rgba(34,211,238,.1);border:1px solid #1d4a5c;display:grid;place-items:center;margin-bottom:16px}
+.card .ic svg{width:24px;height:24px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font:700 20px/1.25 var(--display);letter-spacing:-.015em}
+.card p{color:var(--muted);font-size:15.5px;margin-top:8px}
+
+/* ===== curriculum ===== */
+.mods{margin-top:38px;border:1px solid var(--line);border-radius:8px;background:var(--ink);overflow:hidden}
 .mod{border-bottom:1px solid var(--line)}
-.mod summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:44px 1fr auto;gap:14px;align-items:center;padding:20px 0}
+.mod:last-child{border-bottom:0}
+.mod summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:96px 1fr auto auto;gap:16px;align-items:center;padding:18px 22px}
 .mod summary::-webkit-details-marker{display:none}
-.mod .n{font:800 22px/1 var(--display);color:var(--klein)}
-.mod h3{font:700 21px/1.25 var(--display);letter-spacing:-.015em}
-.mod .pm{width:26px;height:26px;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:700}
-.mod .pm::before{content:"+"}
-.mod[open] .pm::before{content:"\2212"}
-.mod p.d{margin:0 0 6px 58px;color:#2b3846;max-width:46em}
-.mod ul{list-style:none;margin:6px 0 22px 58px;columns:2;column-gap:36px;max-width:760px}
-.mod li{position:relative;padding:5px 0 5px 20px;break-inside:avoid;font-size:15.5px}
-.mod li::before{content:"";position:absolute;left:0;top:15px;width:8px;height:2px;background:var(--klein)}
+.mod summary:hover{background:rgba(34,211,238,.05)}
+.mod .id{font:500 14px var(--mono);color:var(--mint)}
+.mod h3{font:700 19px/1.3 var(--display);letter-spacing:-.01em}
+.mod .kind{font:500 12.5px var(--mono);padding:5px 9px;border-radius:30px;border:1px solid #2a4157;color:var(--muted)}
+.mod .kind.def{color:var(--mint);border-color:#1d4a47}.mod .kind.off{color:var(--amber);border-color:#58431a}.mod .kind.rec{color:var(--cyan);border-color:#1d4a5c}
+.mod .pm{width:26px;height:26px;border:1.5px solid #34506a;border-radius:4px;display:grid;place-items:center;font-weight:700;color:var(--cyan)}
+.mod .pm::before{content:"+"}.mod[open] .pm::before{content:"\2212"}
+.mod .body{padding:2px 22px 22px 134px}
+.mod .body p{color:#c3d3e0;max-width:46em}
+.mod ul{list-style:none;columns:2;column-gap:36px;margin-top:10px;max-width:780px}
+.mod li{position:relative;padding:5px 0 5px 20px;break-inside:avoid;font-size:15.5px;color:#c3d3e0}
+.mod li::before{content:">";position:absolute;left:0;color:var(--mint);font-family:var(--mono)}
 
-/* included */
-.inc{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:36px;border:1px solid var(--ink)}
-.inc div{padding:22px;background:var(--paper)}
-.inc div+div{border-left:1px solid var(--ink)}
-.inc b{display:block;font:800 30px/1 var(--display);letter-spacing:-.02em}
-.inc span{color:var(--muted);font-size:15px}
+/* ===== goals ===== */
+.goals{margin-top:36px;border-top:1px solid var(--line)}
+.goal{display:grid;grid-template-columns:1.1fr 1fr;gap:10px 30px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.goal q{font:700 19px/1.4 var(--display);quotes:none;letter-spacing:-.01em}
+.goal p{color:var(--muted);font-size:15.5px}
+.goal a{color:var(--cyan);font-weight:700;text-decoration:none;border-bottom:1.5px solid var(--cyan)}
 
-/* reviews */
-.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
-.rev{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--ink);padding:22px}
-.rev p{font-size:16.5px}
-.rev footer{margin-top:14px;font-size:14.5px;color:var(--muted)}
-.rev footer b{color:var(--ink);display:block}
+/* ===== pricing ===== */
+.price{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:40px;border:1px solid #2f6f86;border-radius:10px;overflow:hidden;background:var(--ink);box-shadow:0 30px 90px -30px rgba(34,211,238,.35)}
+.price>div{padding:34px 34px 36px}
+.price .l{background:linear-gradient(160deg,#0f2230,#0e1620)}
+.price .r{border-left:1px solid var(--line)}
+.price h3{font:800 26px/1.15 var(--display);letter-spacing:-.02em}
+.price ul{list-style:none;margin-top:18px}
+.price li{display:flex;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:16px}
+.price li::before{content:"";flex:none;width:17px;height:17px;margin-top:5px;background:var(--grad);clip-path:polygon(14% 52%,0 66%,38% 100%,100% 22%,86% 8%,38% 72%)}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0 8px}
+.cd div{background:#080d14;border:1px solid #27425a;border-radius:6px;text-align:center;padding:12px 4px 9px}
+.cd b{display:block;font:700 32px/1 var(--mono);color:var(--cyan);font-variant-numeric:tabular-nums}
+.cd span{font-size:12.5px;color:var(--muted)}
+.cdnote{font-size:14.5px;color:var(--muted)}
+.pnow{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin-top:22px}
+.pnow strong{font:900 54px/1 var(--display);letter-spacing:-.04em}
+.pnow s{color:var(--muted);font-size:22px}
+.psub{margin-top:6px;font-size:16px}
+.psub b{color:var(--mint)}
+.cpn{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 20px;font-size:15px;color:var(--muted)}
+.ended .cd{opacity:.4}
 
-/* payment */
-.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:38px}
-.pcard{background:var(--concrete);border:1.5px solid var(--ink);padding:22px 22px 24px;display:flex;flex-direction:column}
-.pcard h3{font:700 22px/1.2 var(--display);letter-spacing:-.02em}
-.pcard .who{font-size:14.5px;color:var(--muted);margin-top:2px}
-.pcard ol{margin:14px 0 18px 20px;font-size:15.5px;flex:1}
-.pcard li{margin:5px 0}
-.pnote{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:22px;border:1px solid var(--line);background:var(--paper)}
-.pnote div{padding:18px 20px;font-size:15px}
-.pnote div+div{border-left:1px solid var(--line)}
-.pnote b{display:block;font-family:var(--display);font-size:17px;margin-bottom:4px}
+/* ===== payment ===== */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:38px}
+.pcard{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:26px;display:flex;flex-direction:column}
+.pcard .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pcard h3{font:800 22px/1.2 var(--display);letter-spacing:-.02em}
+.pcard .bd{font:500 12.5px var(--mono);color:var(--mint);border:1px solid #1d4a47;border-radius:30px;padding:5px 10px}
+.pcard ol{margin:16px 0 20px 20px;flex:1;color:#c3d3e0}
+.pcard li{margin:6px 0}
+.after{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border:1px solid var(--line);border-radius:8px;background:var(--ink);counter-reset:s}
+.after li{list-style:none;counter-increment:s;padding:22px 22px 24px;position:relative}
+.after li+li{border-left:1px solid var(--line)}
+.after li::before{content:counter(s);font:800 34px/1 var(--display);display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:10px}
+.after b{display:block;font:700 17px var(--display);margin-bottom:4px}
+.after span{color:var(--muted);font-size:15px}
 
-/* faq */
-.faq{margin-top:34px;border-top:2px solid var(--ink);max-width:820px}
+/* ===== reviews / faq / ethics ===== */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
+.rev{background:var(--ink);border:1px solid var(--line);border-radius:8px;padding:24px}
+.rev footer{margin-top:14px;font-size:14.5px;color:var(--muted)}.rev footer b{display:block;color:var(--text)}
+.faq{margin-top:34px;max-width:840px;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font:600 18px/1.45 var(--body);padding:20px 40px 20px 0;list-style:none;position:relative}
+.faq summary{cursor:pointer;font:700 18px/1.45 var(--body);padding:20px 44px 20px 0;list-style:none;position:relative}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";position:absolute;right:4px;top:16px;font:500 26px/1 var(--body)}
+.faq summary::after{content:"+";position:absolute;right:4px;top:15px;font:500 28px/1 var(--mono);color:var(--cyan)}
 .faq details[open] summary::after{content:"\2212"}
-.faq p{padding:0 40px 22px 0;color:#2b3846}
+.faq p{padding:0 44px 22px 0;color:#c3d3e0}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border:1px solid #1d4a47;background:rgba(45,212,176,.06);border-radius:8px;padding:28px}
+.rule svg{width:46px;height:46px;stroke:var(--mint);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.rule h3{font:800 22px/1.25 var(--display)}
+.rule p{color:#c3d3e0;margin-top:6px;max-width:48em}
 
-.rule{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;border:2px solid var(--ink);background:var(--paper);padding:26px}
-.rule svg{width:44px;height:44px}
-.rule h3{font:700 22px/1.25 var(--display)}
-.rule p{color:#2b3846;margin-top:6px;max-width:48em}
+.final{background:linear-gradient(135deg,#0f2a35,#0e1620 60%);border-block:1px solid #1d4a5c;padding:56px 0}
+.final .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+.final h2{font:900 clamp(28px,3.8vw,44px)/1.1 var(--display);letter-spacing:-.03em;max-width:18em}
+.final p{color:var(--cyan);font-family:var(--mono);margin-top:8px}
 
-.finalcta{background:var(--ink);color:#fff;text-align:left}
-.finalcta .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
-.finalcta h2{font:800 clamp(26px,3.6vw,38px)/1.15 var(--display);letter-spacing:-.02em;max-width:20em}
-.finalcta p{color:#b9c4ce;margin-top:6px}
-.finalcta .btn{background:#fff;color:var(--ink);border-color:#fff}
-.finalcta .btn:hover{background:var(--klein);border-color:var(--klein);color:#fff}
-
-footer.f{background:#0a1018;color:#d7dde3;padding:44px 0 34px}
+footer.f{background:var(--ink);padding:48px 0 34px;border-top:1px solid var(--line)}
 footer.f .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-footer.f .brand{color:#fff}
-footer.f .brand i{background:#fff}
-footer.f .brand i::after{background:#0a1018}
-footer.f p{font-size:15px;max-width:30em;margin-top:10px;color:#aeb8c2}
-footer.f a{color:#fff}
-footer.f small{display:block;width:100%;border-top:1px solid #2b3846;padding-top:18px;color:#8896a3;font-size:14px}
+footer.f .logo img{height:44px}
+footer.f p{font-size:15px;color:var(--muted);max-width:30em;margin-top:10px}
+footer.f a{color:var(--cyan)}
+footer.f small{display:block;width:100%;border-top:1px solid var(--line);padding-top:18px;color:#6f869a;font-size:14px}
 
-/* dialog */
-dialog{border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:0;width:min(600px,100% - 24px);max-height:calc(100vh - 24px);margin:auto;box-shadow:8px 8px 0 var(--ink);overflow:auto}
-dialog::backdrop{background:rgba(14,22,32,.62)}
-.dlg-h{display:flex;justify-content:space-between;gap:16px;padding:20px 24px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--paper);z-index:2}
-.dlg-h h2{font:800 23px/1.2 var(--display);letter-spacing:-.02em}
-.dlg-h p{font-size:15px;color:var(--muted)}
-.x{border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;padding:2px 8px;align-self:start}
-.dlg-b{padding:18px 24px 26px}
-.dlg-b h3{font:600 15.5px/1.3 var(--body);margin:20px 0 8px}
-.dlg-b h3:first-child{margin-top:0}
-.fld{display:grid;gap:6px;margin-bottom:12px;align-content:start}
-.fld label{font-weight:600;font-size:15px}
-.fld input{font:400 16px var(--body);padding:12px 13px;border:1.5px solid var(--line);background:#fff;border-radius:3px;color:var(--ink);width:100%}
-.fld input:focus{border-color:var(--klein);outline:2px solid var(--klein);outline-offset:0}
-.fld small{color:var(--muted);font-size:13.5px}
+/* ===== mobile sticky bar + chat ===== */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:36;background:var(--ink);border-top:1px solid #2f6f86;padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .3s}
+.sticky.show{transform:none}
+.sticky b{font:800 20px var(--display)}
+.sticky s{color:var(--muted);font-size:14px;margin-left:6px}
+#chatBtn{position:fixed;right:18px;bottom:18px;z-index:37;width:58px;height:58px;border-radius:50%;border:0;background:var(--grad);color:#05222a;cursor:pointer;display:grid;place-items:center;box-shadow:0 10px 30px -6px rgba(34,211,238,.6)}
+#chatBtn svg{width:26px;height:26px;stroke:#05222a;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#chatBtn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--cyan);opacity:0;animation:ring 2.6s infinite}
+@keyframes ring{0%{transform:scale(.8);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+#chatPanel{position:fixed;right:18px;bottom:88px;z-index:37;width:min(340px,100% - 36px);background:var(--ink);border:1px solid #2f6f86;border-radius:10px;box-shadow:0 20px 60px -10px #000;overflow:hidden}
+#chatPanel header{background:var(--grad);color:#05222a;padding:13px 16px;font:800 16px var(--display);display:flex;justify-content:space-between}
+#chatPanel .cb{padding:16px;font-size:15px;color:#c3d3e0}
+#chatPanel button.x{background:transparent;border:0;color:#05222a;font-size:22px;cursor:pointer;line-height:1}
+.warn{background:#2a1218;border:1px solid var(--red);color:#ffc9ce;padding:11px 13px;font-size:14.5px;border-radius:5px;margin-top:10px}
+
+/* ===== dialog ===== */
+dialog{border:1px solid #2f6f86;background:var(--ink);color:var(--text);padding:0;width:min(620px,100% - 24px);max-height:calc(100vh - 24px);margin:auto;border-radius:10px;box-shadow:0 30px 100px -10px #000,0 0 0 1px rgba(34,211,238,.15);overflow:auto}
+dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
+.dh{display:flex;justify-content:space-between;gap:16px;padding:20px 24px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ink);z-index:2}
+.dh h2{font:800 23px/1.2 var(--display);letter-spacing:-.02em}
+.dh p{font-size:15px;color:var(--muted)}
+.x{border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;padding:2px 8px;align-self:start;color:var(--text)}
+.db{padding:18px 24px 26px}
+.db h3{font:700 14.5px/1.3 var(--mono);color:var(--cyan);margin:22px 0 10px}
+.db h3:first-child{margin-top:0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.cpn{display:flex;gap:8px}
-.cpn input{flex:1;text-transform:uppercase}
-.msg{font-size:14.5px;margin-top:6px;min-height:1.2em}
-.msg.ok{color:#0b7a3b;font-weight:600}
-.msg.bad{color:var(--alert);font-weight:600}
-.pm{display:grid;gap:8px}
-.pm label{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-weight:500}
-.pm label:has(input:checked){border-color:var(--klein);box-shadow:inset 0 0 0 1px var(--klein)}
-.pm input{accent-color:var(--klein);width:18px;height:18px}
-.pm small{margin-left:auto;color:var(--muted);font-weight:400;font-size:13.5px;text-align:right}
-.sum{border:1.5px solid var(--ink);background:#fff;padding:14px 16px;margin-top:6px}
+.fld{display:grid;gap:6px;margin-bottom:12px;align-content:start}
+.fld label{font-weight:700;font-size:15px}
+.fld input{font:400 16px var(--body);padding:12px 13px;border:1.5px solid #2a4157;background:#080d14;color:var(--text);border-radius:5px;width:100%}
+.fld input:focus{border-color:var(--cyan);outline:2px solid var(--cyan);outline-offset:0}
+.fld small{color:var(--muted);font-size:13.5px}
+.cp{display:flex;gap:8px}.cp input{flex:1;text-transform:uppercase}
+.msg{font-size:14.5px;margin-top:6px;min-height:1.2em}.msg.ok{color:var(--mint);font-weight:700}.msg.bad{color:var(--red);font-weight:700}
+.pm2{display:grid;gap:8px}
+.pm2 label{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1.5px solid #2a4157;background:#080d14;cursor:pointer;font-weight:700;border-radius:5px}
+.pm2 label:has(input:checked){border-color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.pm2 input{accent-color:var(--cyan);width:18px;height:18px}
+.pm2 small{margin-left:auto;color:var(--mint);font:500 12.5px var(--mono)}
+.sum{border:1px solid #2a4157;background:#080d14;padding:14px 16px;margin-top:16px;border-radius:6px}
 .sum div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-size:15.5px}
-.sum .disc{color:#0b7a3b;font-weight:600}
+.sum .disc{color:var(--mint);font-weight:700}
 .sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:10px;font-weight:700}
-.sum .tot strong{font:800 26px/1 var(--display);letter-spacing:-.02em}
-.pay-box{margin-top:16px;border-top:1px solid var(--line);padding-top:16px;font-size:15.5px}
-.pay-box ol{margin:10px 0 12px 20px}
-.pay-box li{margin:4px 0}
-.copy{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px dashed var(--ink);padding:9px 12px;margin:8px 0;flex-wrap:wrap}
-.copy code{font:600 18px/1.2 var(--body);letter-spacing:.03em;flex:1;min-width:140px}
-.copy button{font:600 14px var(--body);border:1.5px solid var(--ink);background:transparent;padding:7px 12px;cursor:pointer;border-radius:3px}
-.copy button:hover{background:var(--ink);color:#fff}
-.warn{background:#fff3f3;border:1.5px solid var(--alert);color:#7b1218;padding:12px 14px;font-size:15px;margin-top:10px}
-.dlg-b .btn{width:100%;margin-top:10px}
+.sum .tot strong{font:800 28px/1 var(--display);letter-spacing:-.02em}
+.safe{font-size:13.5px;color:var(--muted);text-align:center;margin-top:12px}
+.done{text-align:center;padding:10px 0 4px}
+.done .ok{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:var(--grad);display:grid;place-items:center}
+.done .ok svg{width:32px;height:32px;stroke:#05222a;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.done h3{font:800 24px/1.2 var(--display);color:var(--text);margin:0 0 6px}
+.order{font:700 20px var(--mono);color:var(--cyan);background:#080d14;border:1.5px dashed #2f6f86;border-radius:6px;padding:10px 14px;margin:14px auto;display:inline-block}
+.done ol{text-align:left;margin:18px 0 6px 22px;color:#c3d3e0}
+.done li{margin:7px 0}
 
-@media (max-width:900px){
-  .hero{padding:40px 0 52px}
+@media (max-width:980px){
+  .hero{padding:44px 0 56px}
   .hero .wrap{grid-template-columns:1fr;gap:36px}
   .nav{display:none}
-  .out{grid-template-columns:1fr}
-  .out>div{border-left:0!important;border-bottom:1px solid var(--ink)!important}
-  .out>div:last-child{border-bottom:0!important}
-  .goal{grid-template-columns:1fr}
-  .inc{grid-template-columns:1fr 1fr}
-  .inc div:nth-child(3){border-left:0}
-  .inc div:nth-child(n+3){border-top:1px solid var(--ink)}
-  .revs{grid-template-columns:1fr}
+  .quiz{grid-template-columns:1fr}.gauge{position:static}
+  .out{grid-template-columns:1fr 1fr}
+  .price{grid-template-columns:1fr}.price .r{border-left:0;border-top:1px solid var(--line)}
   .pgrid{grid-template-columns:1fr}
-  .pnote{grid-template-columns:1fr}
-  .pnote div+div{border-left:0;border-top:1px solid var(--line)}
+  .after{grid-template-columns:1fr 1fr}.after li:nth-child(3){border-left:0}.after li:nth-child(n+3){border-top:1px solid var(--line)}
+  .revs{grid-template-columns:1fr}
+  .goal{grid-template-columns:1fr}
+  .flow .cols{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{font-size:16px}
-  section{padding:54px 0}
-  .mod ul{columns:1;margin-left:0}
-  .mod p.d{margin-left:0}
-  .mod summary{grid-template-columns:34px 1fr auto}
+  section{padding:58px 0}
+  .out{grid-template-columns:1fr}
+  .facts{grid-template-columns:repeat(3,auto);gap:8px 22px}.facts b{font-size:28px}
+  .mod summary{grid-template-columns:1fr auto;gap:6px 12px}.mod .id{grid-column:1}.mod h3{grid-column:1}.mod .kind{display:none}.mod .pm{grid-row:1 / span 2;grid-column:2}
+  .mod .body{padding:2px 22px 22px}.mod ul{columns:1}
+  .after{grid-template-columns:1fr}.after li+li{border-left:0;border-top:1px solid var(--line)}
   .rule{grid-template-columns:1fr}
   .row2{grid-template-columns:1fr}
-  .lead{font-size:18px}
-  .offer .wrap{font-size:14px}
+  .price>div{padding:26px 22px 28px}
+  .pnow strong{font-size:44px}
   .top .btn{display:none}
+  .sticky{display:flex}
+  #chatBtn{bottom:78px;width:50px;height:50px}#chatPanel{bottom:140px}
+  .alert .wrap{justify-content:center;text-align:center}
+  .q{grid-template-columns:1fr}
+  .term pre{font-size:12.5px;min-height:320px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .redact::after{animation:none;transform:scaleX(0)}
-  *{transition:none!important}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1}
+  .ticker .run{transform:none}
 }
 </style>
 </head>
 <body>
-<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- OFFER BAR -->
-<div class="offer" id="offerBar" role="region" aria-label="Limited-time offer">
+<!-- ALERT + COUNTDOWN -->
+<div class="alert" role="region" aria-label="Security alert and limited-time offer">
   <div class="wrap">
-    <span id="offerText"><b data-i="offerLine">30% off for a limited time</b></span>
-    <span class="t tnum" id="barTimer" role="timer"></span>
-    <button class="codechip" type="button" id="barCode" data-copy="DEC2026"></button>
+    <div class="msg"><span class="dot" aria-hidden="true"></span><span>Fake login pages and reused passwords are two of the most common ways accounts get taken over.</span></div>
+    <div class="cdm"><span>30% off ends in</span><span class="t" id="barT" role="timer"></span><button class="chip" type="button" data-copy="DEC2026" id="barCode"></button></div>
   </div>
 </div>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><i aria-hidden="true"></i><span>Cyber Center</span></a>
+    <a class="logo" href="#" aria-label="Cyber Center home"><img src="assets/logo-dark.png" width="190" height="40" alt="Cyber Center"></a>
     <nav class="nav" aria-label="Main">
-      <a href="#learn" data-i="navLearn">What you learn</a>
-      <a href="#curriculum" data-i="navCur">Curriculum</a>
-      <a href="#reviews" id="navRev" data-i="navRev" hidden>Reviews</a>
-      <a href="#payment" data-i="navPay">Payment</a>
-      <a href="#faq" data-i="navFaq">FAQ</a>
+      <a href="#risk">Risk check</a><a href="#attack">How attacks work</a><a href="#curriculum">Curriculum</a><a href="#reviews" id="navRev" hidden>Reviews</a><a href="#payment">Payment</a><a href="#faq">FAQ</a>
     </nav>
-    <div class="right">
-      <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="bn" aria-pressed="false">বাংলা</button>
-      </div>
-      <button class="btn sm blue" type="button" data-enroll data-i="enroll">Enroll now</button>
-    </div>
+    <button class="btn sm" type="button" data-enroll>Enroll now</button>
   </div>
 </header>
 
 <main id="main">
 <!-- HERO -->
 <div class="hero">
+  <canvas id="rain" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <h1><span data-i="h1a">Learn</span> <span class="redact" data-i="h1r">how hackers get in</span><span data-i="h1b">. Then keep them out of your accounts and websites.</span></h1>
-      <p class="lead" data-i="lead">One complete cyber security course. You learn how Facebook, Instagram and TikTok accounts and websites get attacked, how to stop it, and how to test security the ethical way.</p>
+      <span class="kicker"><span class="dot" aria-hidden="true" style="background:var(--mint);animation:none"></span>Complete cyber security course</span>
+      <h1>Hackers don't ask permission. <span class="glitch" data-t="Learn to stop them.">Learn to stop them.</span></h1>
+      <p class="lead">Protect your Facebook, Instagram, TikTok and website. Recover a hacked account. Learn ethical hacking in safe labs. One course, from first lesson to real skills.</p>
       <div class="cta-row">
-        <button class="btn blue" type="button" data-enroll data-i="enroll">Enroll now</button>
-        <a class="btn alt" href="#curriculum" data-i="seeCur">See the curriculum</a>
+        <button class="btn" type="button" data-enroll>Enroll now <small id="heroPrice"></small></button>
+        <a class="btn ghost" href="#risk">Check your risk in 60 seconds</a>
       </div>
-      <ul class="protect" aria-label="What you will protect">
-        <li>Facebook</li><li>Instagram</li><li>TikTok</li><li data-i="pWeb">Your website</li><li data-i="pBiz">Your business</li>
-      </ul>
+      <div class="facts">
+        <div><b data-count="10">10</b><span>modules</span></div>
+        <div><b data-count="60" data-plus="1">60+</b><span>hours of lessons and labs</span></div>
+        <div><b data-count="4">4</b><span>platforms: Facebook, Instagram, TikTok, websites</span></div>
+      </div>
     </div>
-
-    <aside class="buycard" id="buycard" aria-labelledby="bcTitle">
-      <span class="tag" id="bcTag" data-i="tag">Limited-time offer</span>
-      <h2 id="bcTitle" data-i="courseName">Complete Cyber Security Course</h2>
-      <div class="cd" id="cdBox" role="timer" aria-label="Time left for the offer">
-        <div><b id="cdD">00</b><span data-i="days">days</span></div>
-        <div><b id="cdH">00</b><span data-i="hours">hours</span></div>
-        <div><b id="cdM">00</b><span data-i="mins">minutes</span></div>
-        <div><b id="cdS">00</b><span data-i="secs">seconds</span></div>
+    <div>
+      <div class="term" role="img" aria-label="Animated example: an attacker uses a fake login page and takes over an account that has no two-factor login. Then the same attack is blocked once two-factor login is on.">
+        <div class="bar"><i></i><i></i><i></i><span>attack_simulation.log</span></div>
+        <pre id="termOut" aria-hidden="true"></pre>
       </div>
-      <p class="cd-note" id="cdNote"></p>
-      <div class="price-line"><strong id="pNow"></strong><s id="pOld"></s></div>
-      <p class="price-sub" id="pSub"></p>
-      <div class="coupon-box"><span data-i="useCode">Use code</span> <button class="codechip" type="button" style="color:var(--ink);border-color:var(--ink)" data-copy="DEC2026" id="heroCode"></button></div>
-      <button class="btn blue full" type="button" data-enroll data-i="enroll">Enroll now</button>
-      <ul id="bcList"></ul>
-    </aside>
+      <p class="term-note">Simulated example of an attack and the defense you learn.</p>
+    </div>
   </div>
 </div>
 
-<!-- WHAT YOU LEARN -->
-<section class="band" id="learn">
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="lab">SIMULATED FEED</div>
+  <div class="run" id="tickRun"></div>
+</div>
+
+<!-- RISK CHECK -->
+<section id="risk">
   <div class="wrap">
-    <h2 class="sec" data-i="learnH">What you will be able to do after this course</h2>
-    <p class="sub" data-i="learnSub">Clear skills, not just theory. Every skill is practiced in a safe lab or on your own accounts.</p>
-    <div class="out" id="outGrid"></div>
+    <div class="tag">risk_check.sh</div>
+    <h2 class="sec" data-scramble>How exposed are your accounts right now?</h2>
+    <p class="sub">Answer six honest questions. You get a quick risk level and a place to start. It is a self-check, not a security scan.</p>
+    <div class="quiz">
+      <div class="qs rv" id="qs"></div>
+      <div class="gauge rv" aria-live="polite">
+        <svg viewBox="0 0 220 130" aria-hidden="true">
+          <path d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="#1f2e3f" stroke-width="16" stroke-linecap="round"/>
+          <path id="gArc" d="M20 110 A90 90 0 0 1 200 110" fill="none" stroke="var(--cyan)" stroke-width="16" stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="283"/>
+          <text id="gNum" x="110" y="102" text-anchor="middle" fill="#e8f1f7" font-family="Montserrat" font-weight="800" font-size="40">0</text>
+          <text x="110" y="124" text-anchor="middle" fill="#8fa5b8" font-size="12" font-family="DM Sans">out of 6 risk points</text>
+        </svg>
+        <div class="lvl" id="gLvl">Answer the questions</div>
+        <p id="gTxt">Your result appears here as you answer.</p>
+        <button class="btn full" type="button" data-enroll>Fix this: enroll now</button>
+        <p class="fine">Every risky answer is covered in the course.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTACK PATH -->
+<section class="alt" id="attack">
+  <div class="wrap">
+    <div class="tag">attack_paths.log</div>
+    <h2 class="sec" data-scramble>See how an account takeover really happens</h2>
+    <p class="sub">Three common paths, explained at a high level. The course shows each one in a safe lab, then teaches you to block it.</p>
+    <div class="tabs" role="tablist" aria-label="Attack paths" id="tabs"></div>
+    <div class="flow rv" id="flow" role="tabpanel">
+      <svg viewBox="0 0 760 150" role="img" aria-label="Diagram of an attack moving through four steps and being blocked by protection">
+        <path class="path" d="M70 75 H690"/>
+        <g class="node bad" transform="translate(10,40)"><rect width="120" height="70" rx="8"/><text x="60" y="40" id="n1">Attacker</text></g>
+        <g class="node" transform="translate(190,40)"><rect width="120" height="70" rx="8"/><text x="60" y="40" id="n2">Fake page</text></g>
+        <g class="node" transform="translate(370,40)"><rect width="120" height="70" rx="8"/><text x="60" y="40" id="n3">You</text></g>
+        <g class="node sh" transform="translate(630,40)"><rect width="120" height="70" rx="8"/><text x="60" y="34" id="n4">Your account</text><text x="60" y="54" style="fill:#2dd4b0;font-size:11.5px">protected</text></g>
+        <circle r="7" fill="#ff4d5e"><animateMotion dur="3.4s" repeatCount="indefinite" path="M70 75 H590" keyTimes="0;1" calcMode="linear"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.9;1" dur="3.4s" repeatCount="indefinite"/></circle>
+        <g transform="translate(600,75)" opacity="1"><path d="M0-20 L14-14 V4 C14 14 6 20 0 23 C-6 20 -14 14 -14 4 V-14 Z" fill="#0d1f1d" stroke="#2dd4b0" stroke-width="2"><animate attributeName="opacity" values="1;1;.4;1" dur="3.4s" repeatCount="indefinite"/></path></g>
+      </svg>
+      <div class="cols">
+        <div class="a"><h3>HOW THE ATTACK WORKS</h3><ol id="aSteps"></ol></div>
+        <div class="d"><h3>WHAT YOU LEARN TO DO</h3><p id="dText"></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OUTCOMES -->
+<section id="learn">
+  <div class="wrap">
+    <div class="tag">skills_unlocked</div>
+    <h2 class="sec" data-scramble>What you will be able to do after this course</h2>
+    <p class="sub">Practical skills you can use the same week. Every skill is practiced in a safe lab or on your own accounts.</p>
+    <div class="out" id="out"></div>
   </div>
 </section>
 
 <!-- GOALS -->
-<section id="goals">
+<section class="alt" id="goals">
   <div class="wrap">
-    <h2 class="sec" data-i="goalH">Start with what you want to solve</h2>
-    <p class="sub" data-i="goalSub">People join for different reasons. Find yours, and see which modules cover it.</p>
+    <div class="tag">find_your_path</div>
+    <h2 class="sec" data-scramble>Start with the problem you want to solve</h2>
     <div class="goals" id="goalList"></div>
   </div>
 </section>
 
 <!-- CURRICULUM -->
-<section class="band" id="curriculum">
+<section id="curriculum">
   <div class="wrap">
-    <h2 class="sec" data-i="curH">The full curriculum, module by module</h2>
-    <p class="sub" data-i="curSub">Ten modules in a learning order that works. Open any module to see its topics.</p>
-    <div class="mods" id="mods"></div>
-    <div class="inc" id="inc"></div>
+    <div class="tag">curriculum.md</div>
+    <h2 class="sec" data-scramble>Ten modules, in the order that works</h2>
+    <p class="sub">Open any module to see exactly what you will cover.</p>
+    <div class="mods rv" id="mods"></div>
   </div>
 </section>
 
 <!-- REVIEWS (hidden until you add real reviews) -->
-<section id="reviews" hidden>
+<section class="alt" id="reviews" hidden>
   <div class="wrap">
-    <h2 class="sec" data-i="revH">What students say</h2>
+    <div class="tag">student_feedback</div>
+    <h2 class="sec" data-scramble>What students say</h2>
     <div class="revs" id="revGrid"></div>
   </div>
 </section>
 
-<!-- ETHICS -->
-<section>
+<!-- PRICING -->
+<section id="enroll">
   <div class="wrap">
-    <div class="rule">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M24 4 7 11v12c0 11 7 18 17 21 10-3 17-10 17-21V11L24 4Z"/><path d="m16 24 6 6 11-12"/></svg>
-      <div>
-        <h3 data-i="ethH">Ethical and legal, from the first lesson</h3>
-        <p data-i="ethP">You learn attacker methods so you can defend against them. All practice happens in isolated labs or on accounts and systems you own. We never teach, and you must never try, to get into anyone else's account or website without their written permission. That is illegal.</p>
+    <div class="tag">get_access</div>
+    <h2 class="sec" data-scramble>One course. One price. Everything included.</h2>
+    <div class="price rv" id="priceBox">
+      <div class="l">
+        <h3>Complete Cyber Security Course</h3>
+        <ul>
+          <li>10 modules, 60+ hours of lessons and labs</li>
+          <li>Facebook, Instagram, TikTok and website security</li>
+          <li>Account recovery plan you can follow</li>
+          <li>Ethical hacking and web testing in safe labs</li>
+          <li>Access to all course materials</li>
+          <li>Live chat support for your questions</li>
+        </ul>
+      </div>
+      <div class="r">
+        <div class="tag" style="margin:0 0 4px;color:var(--red)"><span style="width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block;animation:pulse 1.3s infinite"></span>Limited-time offer</div>
+        <div class="cd" role="timer" aria-label="Time left for the offer">
+          <div><b data-cd="d">00</b><span>days</span></div><div><b data-cd="h">00</b><span>hours</span></div><div><b data-cd="m">00</b><span>minutes</span></div><div><b data-cd="s">00</b><span>seconds</span></div>
+        </div>
+        <p class="cdnote" id="cdNote"></p>
+        <div class="pnow"><strong id="pNow"></strong></div>
+        <p class="psub" id="pSub"></p>
+        <div class="cpn"><span>Use code</span><button class="chip" type="button" data-copy="DEC2026" id="priceCode"></button></div>
+        <button class="btn full" type="button" data-enroll>Enroll now</button>
+        <p class="safe" style="margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center">Secure checkout. International cards and Payoneer.</p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- PAYMENT -->
-<section class="band" id="payment">
+<section class="alt" id="payment">
   <div class="wrap">
-    <h2 class="sec" data-i="payH">How to pay, step by step</h2>
-    <p class="sub" data-i="paySub">Choose the method you are comfortable with. Each one has clear steps. After you pay, send your receipt on WhatsApp and we send your course access.</p>
+    <div class="tag">secure_checkout</div>
+    <h2 class="sec" data-scramble>Two ways to pay. Both are secure.</h2>
+    <p class="sub">Pick the one that suits you. Your payment is handled on the payment provider's own secure page, so we never see your card details.</p>
     <div class="pgrid" id="pGrid"></div>
-    <div class="pnote">
-      <div><b data-i="n1h">Coupon code</b><span data-i="n1p">Have a coupon? Enter it when you enroll. DEC2026 gives 30% off until the countdown ends.</span></div>
-      <div><b data-i="n2h">Referral code</b><span data-i="n2p">Were you referred by someone? Enter their referral code at checkout so they get credit.</span></div>
-      <div><b data-i="n3h">After you pay</b><span data-i="n3p">Send your receipt or transaction ID on WhatsApp. We confirm it and send your access.</span></div>
+    <h3 style="font:800 24px var(--display);margin-top:48px;letter-spacing:-.02em">What happens after you pay</h3>
+    <ol class="after rv" id="after"></ol>
+  </div>
+</section>
+
+<!-- ETHICS -->
+<section>
+  <div class="wrap">
+    <div class="rule rv">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 7 11v12c0 11 7 18 17 21 10-3 17-10 17-21V11L24 4Z"/><path d="m16 24 6 6 11-12"/></svg>
+      <div>
+        <h3>Ethical and legal, from the first lesson</h3>
+        <p>You learn how attackers work so you can defend against them. All practice happens in isolated labs or on accounts and systems you own. We never teach, and you must never try, to get into anyone else's account or website without their written permission. That is illegal.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
-<section id="faq">
+<section class="alt" id="faq">
   <div class="wrap">
-    <h2 class="sec" data-i="faqH">Questions before you enroll</h2>
+    <div class="tag">faq.txt</div>
+    <h2 class="sec" data-scramble>Questions before you enroll</h2>
     <div class="faq" id="faqList"></div>
   </div>
 </section>
 
-<div class="finalcta">
-  <section style="padding:48px 0">
-    <div class="wrap">
-      <div>
-        <h2 data-i="finH">Protect what you have built online</h2>
-        <p id="finP"></p>
-      </div>
-      <button class="btn" type="button" data-enroll data-i="enroll">Enroll now</button>
-    </div>
-  </section>
+<div class="final">
+  <div class="wrap">
+    <div><h2>Your accounts are only as safe as the person guarding them.</h2><p id="finT"></p></div>
+    <button class="btn" type="button" data-enroll>Enroll now</button>
+  </div>
 </div>
 </main>
 
 <footer class="f">
   <div class="wrap">
     <div>
-      <a class="brand" href="#"><i aria-hidden="true"></i><span>Cyber Center</span></a>
-      <p data-i="footTag">Practical cyber security training, taught ethically.</p>
+      <a class="logo" href="#"><img src="assets/logo-dark.png" width="220" height="46" alt="Cyber Center"></a>
+      <p>Practical cyber security training, taught ethically. For learning and defense only.</p>
     </div>
     <div>
-      <p style="margin-top:0"><span data-i="footQ">Questions?</span> <a id="footWa" href="#" data-i="footWa">Message us on WhatsApp</a><br><a id="footMail" href="#"></a></p>
+      <p style="margin-top:0">Questions? <a href="#" data-open-chat>Start a live chat</a><br><a id="footMail" href="#" hidden></a></p>
     </div>
-    <small>&copy; <span id="yr"></span> Cyber Center. <span data-i="rights">All rights reserved.</span></small>
+    <small>&copy; <span id="yr"></span> Cyber Center. All rights reserved.</small>
   </div>
 </footer>
 
+<!-- mobile sticky CTA -->
+<div class="sticky" id="sticky"><div><b id="stP"></b><s id="stO"></s></div><button class="btn sm" type="button" data-enroll>Enroll now</button></div>
+
+<!-- live chat fallback (hidden automatically when Tawk.to is configured) -->
+<button id="chatBtn" type="button" aria-label="Open live chat" aria-expanded="false" aria-controls="chatPanel"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12Z"/></svg></button>
+<div id="chatPanel" hidden role="dialog" aria-label="Live chat">
+  <header><span>Live chat</span><button class="x" type="button" id="chatClose" aria-label="Close chat">&times;</button></header>
+  <div class="cb" id="chatBody"></div>
+</div>
+
 <!-- ENROLL DIALOG -->
 <dialog id="dlg" aria-labelledby="dTitle">
-  <div class="dlg-h">
-    <div><h2 id="dTitle" data-i="dTitle">Enroll in the course</h2><p data-i="courseName">Complete Cyber Security Course</p></div>
+  <div class="dh">
+    <div><h2 id="dTitle">Enroll in the course</h2><p>Complete Cyber Security Course</p></div>
     <button class="x" type="button" id="dClose" aria-label="Close">&times;</button>
   </div>
-  <div class="dlg-b">
-    <h3 data-i="d1">1. Your details</h3>
+  <div class="db" id="dForm">
+    <h3>1. YOUR DETAILS</h3>
     <div class="row2">
-      <div class="fld"><label for="fName" data-i="fName">Full name</label><input id="fName" autocomplete="name"></div>
-      <div class="fld"><label for="fWa" data-i="fWa">WhatsApp number</label><input id="fWa" inputmode="tel" autocomplete="tel" placeholder="+8801XXXXXXXXX"></div>
+      <div class="fld"><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
+      <div class="fld"><label for="fMail">Email address</label><input id="fMail" type="email" autocomplete="email" required></div>
     </div>
-    <div class="fld"><label for="fMail" data-i="fMail">Email (for course access)</label><input id="fMail" type="email" autocomplete="email"></div>
-
-    <h3 data-i="d2">2. Coupon and referral</h3>
+    <div class="fld"><small>Your course access and order confirmation are sent to this email.</small></div>
+    <h3>2. COUPON AND REFERRAL</h3>
     <div class="row2">
-      <div class="fld"><label for="fCoupon" data-i="fCoupon">Coupon code</label>
-        <div class="cpn"><input id="fCoupon" autocomplete="off" spellcheck="false"><button class="btn alt sm" type="button" id="applyBtn" style="width:auto;margin:0" data-i="apply">Apply</button></div>
+      <div class="fld"><label for="fCoupon">Coupon code</label>
+        <div class="cp"><input id="fCoupon" autocomplete="off" spellcheck="false"><button class="btn ghost sm" type="button" id="applyBtn">Apply</button></div>
         <div class="msg" id="cMsg" aria-live="polite"></div></div>
-      <div class="fld"><label for="fRef" data-i="fRef">Referral code (optional)</label><input id="fRef" autocomplete="off" spellcheck="false" maxlength="30"></div>
+      <div class="fld"><label for="fRef">Referral code (optional)</label><input id="fRef" autocomplete="off" spellcheck="false" maxlength="30"></div>
     </div>
-
-    <h3 data-i="d3">3. Choose how to pay</h3>
-    <div class="pm" id="pm" role="radiogroup"></div>
-
+    <h3>3. CHOOSE HOW TO PAY</h3>
+    <div class="pm2" id="pm" role="radiogroup" aria-label="Payment method"></div>
     <div class="sum" id="sum" aria-live="polite"></div>
-    <div class="pay-box" id="payBox" aria-live="polite"></div>
+    <div class="msg bad" id="eMsg" aria-live="assertive" style="margin-top:12px"></div>
+    <button class="btn full" type="button" id="goBtn" style="margin-top:6px">Continue to secure payment</button>
+    <p class="safe">You pay on the provider's secure page. We never see your card details.</p>
   </div>
+  <div class="db" id="dDone" hidden></div>
 </dialog>
 
 <script>
@@ -466,478 +631,422 @@ dialog::backdrop{background:rgba(14,22,32,.62)}
    ===================================================================== */
 const SITE = {
   url: "https://cyber-center.github.io/",
-  whatsapp: "8801XXXXXXXXX",          // country code + number, digits only
-  email: "hello@example.com",
-  currency: "USD",                    // "USD" or "BDT". Price below is in this currency.
-  bdtRate: 122,                       // how many BDT per 1 USD. Used only for bKash/Nagad when currency is USD.
-  language: "en"                      // default language: "en" or "bn"
+  email: "",                 // support email. Leave "" until you create it, then add it here.
+  currency: "USD",
+  accessTime: "24 hours"     // how fast you promise to send access after payment
 };
 
 const COURSE = {
   id: "cyber-complete",
-  code: "CC-101",
-  price: 2990,                        // full price in SITE.currency
-  // Offer ends at this exact time. Use your own time zone offset.
-  offerEnds: "2026-12-31T23:59:59+06:00"
+  price: 2990,
+  offerEnds: "2026-12-31T23:59:59+06:00"   // real deadline. Coupon stops working after this.
 };
 
-/* Coupons. percent = discount. ends = last moment the code works (optional). */
 const COUPONS = [
   { code: "DEC2026", percent: 30, ends: COURSE.offerEnds }
-  // { code: "FRIEND10", percent: 10 }     // example: a referral reward code
+  // { code: "FRIEND10", percent: 10 }     // example referral reward code
 ];
 
-/* Payment methods.
-   type "manual": customer sends money, then confirms on WhatsApp.
-   type "link"  : opens your hosted payment page (Stripe Payment Link, PayPal.me,
-                  SSLCommerz / ShurjoPay / AamarPay hosted link, etc.)
-   currency: what the customer pays in for this method ("BDT" or "USD").
-   In url you can use {AMOUNT}, {COURSE_ID}. */
+/* Order notifications. Where each new enrollment is sent (to you), and the auto-reply to the customer.
+   Option A (free, no server): FormSubmit  ->  "https://formsubmit.co/ajax/YOUR_EMAIL"
+   Option B: Formspree / Web3Forms URL. Leave "" to skip. See UPLOAD-GUIDE.md */
+const ENROLL_FORM_URL = "";
+
+/* Live chat (free): create a Tawk.to account, then paste the two IDs from your widget code.
+   Embed URL looks like https://embed.tawk.to/PROPERTY_ID/WIDGET_ID */
+const LIVE_CHAT = { propertyId: "", widgetId: "default" };
+
+/* Payment methods. Each opens a hosted payment page that you create in your provider dashboard.
+   In url you can use {AMOUNT} (final price in USD) and {ORDER} (order number). */
 const PAYMENT_METHODS = [
-  { id:"bkash",  name:"bKash",  type:"manual", currency:"BDT", number:"01XXXXXXXXX", kind:"Send Money",
-    who:{en:"Mobile banking, Bangladesh",bn:"মোবাইল ব্যাংকিং, বাংলাদেশ"} },
-  { id:"nagad",  name:"Nagad",  type:"manual", currency:"BDT", number:"01XXXXXXXXX", kind:"Send Money",
-    who:{en:"Mobile banking, Bangladesh",bn:"মোবাইল ব্যাংকিং, বাংলাদেশ"} },
-  { id:"card",   name:"Card or online banking", type:"link", currency:"USD", url:"https://REPLACE-WITH-YOUR-PAYMENT-LINK.example/{COURSE_ID}",
-    who:{en:"Visa, Mastercard and more",bn:"ভিসা, মাস্টারকার্ড ও আরও"} },
-  { id:"paypal", name:"PayPal", type:"link", currency:"USD", url:"https://paypal.me/REPLACE/{AMOUNT}",
-    who:{en:"International payments",bn:"আন্তর্জাতিক পেমেন্ট"} }
+  { id:"card", name:"Card or online banking", badge:"International",
+    url:"https://REPLACE-WITH-YOUR-CARD-PAYMENT-LINK.example/",
+    steps:["Select Card or online banking and enter your details.","You are taken to a secure checkout page.","Pay with your card or online banking. Your receipt is emailed to you."] },
+  { id:"payoneer", name:"Payoneer", badge:"International",
+    url:"https://REPLACE-WITH-YOUR-PAYONEER-PAYMENT-LINK.example/",
+    steps:["Select Payoneer and enter your details.","You are taken to Payoneer's secure payment page.","Complete the payment there. Payoneer emails you a receipt."] }
 ];
 
-/* REVIEWS: add REAL feedback from your students only (with their permission).
-   While this list is empty, the Reviews section stays hidden.
-   Format of one review (copy this, remove the // marks, and fill in real text):
-   { name:"Student name", place:"City or role", text:{en:"What they said.", bn:"তারা যা বলেছেন।"} } */
+/* REVIEWS: add REAL feedback from real students (with their permission). Empty = section stays hidden.
+   Example: { name:"Student name", place:"City or role", text:"What they said." } */
 const REVIEWS = [
 ];
 
-/* ===== COPY (English and Bangla) ===== */
-const TXT = {
- en:{
-  skip:"Skip to content", offerLine:"30% off for a limited time", navLearn:"What you learn", navCur:"Curriculum", navRev:"Reviews", navPay:"Payment", navFaq:"FAQ",
-  enroll:"Enroll now", h1a:"Learn", h1r:"how hackers get in", h1b:". Then keep them out of your accounts and websites.",
-  lead:"One complete cyber security course. You learn how Facebook, Instagram and TikTok accounts and websites get attacked, how to stop it, and how to test security the ethical way.",
-  seeCur:"See the curriculum", pWeb:"Your website", pBiz:"Your business",
-  tag:"Limited-time offer", courseName:"Complete Cyber Security Course", days:"days", hours:"hours", mins:"minutes", secs:"seconds", useCode:"Use code",
-  learnH:"What you will be able to do after this course", learnSub:"Clear skills, not just theory. Every skill is practiced in a safe lab or on your own accounts.",
-  goalH:"Start with what you want to solve", goalSub:"People join for different reasons. Find yours, and see which modules cover it.",
-  curH:"The full curriculum, module by module", curSub:"Ten modules in a learning order that works. Open any module to see its topics.",
-  revH:"What students say",
-  ethH:"Ethical and legal, from the first lesson",
-  ethP:"You learn attacker methods so you can defend against them. All practice happens in isolated labs or on accounts and systems you own. We never teach, and you must never try, to get into anyone else's account or website without their written permission. That is illegal.",
-  payH:"How to pay, step by step", paySub:"Choose the method you are comfortable with. Each one has clear steps. After you pay, send your receipt on WhatsApp and we send your course access.",
-  n1h:"Coupon code", n1p:"Have a coupon? Enter it when you enroll. DEC2026 gives 30% off until the countdown ends.",
-  n2h:"Referral code", n2p:"Were you referred by someone? Enter their referral code at checkout so they get credit.",
-  n3h:"After you pay", n3p:"Send your receipt or transaction ID on WhatsApp. We confirm it and send your access.",
-  faqH:"Questions before you enroll", finH:"Protect what you have built online",
-  footTag:"Practical cyber security training, taught ethically.", footQ:"Questions?", footWa:"Message us on WhatsApp", rights:"All rights reserved.",
-  dTitle:"Enroll in the course", d1:"1. Your details", fName:"Full name", fWa:"WhatsApp number", fMail:"Email (for course access)",
-  d2:"2. Coupon and referral", fCoupon:"Coupon code", apply:"Apply", fRef:"Referral code (optional)", d3:"3. Choose how to pay",
-  // dynamic
-  offerEndsIn:"Offer ends in", offerEnded:"The offer has ended", noteLive:"Use code DEC2026 before the timer ends to get 30% off.", noteEnded:"The 30% offer has ended. The regular price applies.",
-  beforeCpn:"before coupon", withCode:"With code", off:"off", regular:"Regular price", copy:"Copy", copied:"Copied", copyNum:"Copy number",
-  cOk:"Coupon applied. You save", cBad:"This coupon code is not valid.", cExp:"This coupon has expired.", cEmpty:"Enter a coupon code first.",
-  sPrice:"Course price", sDisc:"Coupon discount", sTotal:"Total", sPay:"You pay",
-  pickMethod:"Choose a payment method to see the next step.",
-  payWith:"Pay with", s1open:"Open your", s1send:"app and choose", s2:"Send exactly", s2to:"to this number:", refUse:"Use this reference if the app asks for one:",
-  approx:"about", rateAt:"at", perUsd:"per $1",
-  paidWa:"I have paid, confirm on WhatsApp", goPay:"Continue to payment", paidAlready:"Already paid? Confirm on WhatsApp",
-  linkInfo:"You will go to a secure payment page. After you pay, send your receipt on WhatsApp so we can send your access.",
-  needInfo:"Please enter your name and WhatsApp number first.",
-  ownerNum:"Owner note: set your real number in PAYMENT_METHODS before publishing.", ownerLink:"Owner note: this payment link is not set yet. Replace the REPLACE placeholder in PAYMENT_METHODS before publishing.",
-  payNow:"Pay with this method", steps:"Steps",
-  finEnds:"Offer ends in", finNo:"Get started today.",
-  mHours:"hours of lessons and labs", mMods:"modules", lMods:"10 modules", lHours:"60+ hours of lessons and labs", lAcc:"Access to all course materials", lSup:"Support for your questions on WhatsApp", mAcc:"access to all materials", mSup:"support for your questions",
-  wa1:"Hello, I want to enroll", wa2:"Name", wa3:"Paid", wa4:"via", wa5:"Coupon", wa6:"Referral", wa7:"Reference", wa8:"Transaction ID"
- },
- bn:{
-  skip:"মূল অংশে যান", offerLine:"সীমিত সময়ের জন্য ৩০% ছাড়", navLearn:"যা শিখবেন", navCur:"কারিকুলাম", navRev:"রিভিউ", navPay:"পেমেন্ট", navFaq:"প্রশ্নোত্তর",
-  enroll:"এনরোল করুন", h1a:"শিখুন", h1r:"হ্যাকাররা কীভাবে ঢোকে", h1b:"। তারপর আপনার অ্যাকাউন্ট ও ওয়েবসাইট সুরক্ষিত রাখুন।",
-  lead:"একটি সম্পূর্ণ সাইবার সিকিউরিটি কোর্স। ফেসবুক, ইনস্টাগ্রাম, টিকটক অ্যাকাউন্ট ও ওয়েবসাইট কীভাবে আক্রান্ত হয়, কীভাবে ঠেকাবেন, আর নৈতিকভাবে সিকিউরিটি টেস্ট করবেন কীভাবে, সবই শিখবেন।",
-  seeCur:"কারিকুলাম দেখুন", pWeb:"আপনার ওয়েবসাইট", pBiz:"আপনার ব্যবসা",
-  tag:"সীমিত সময়ের অফার", courseName:"কমপ্লিট সাইবার সিকিউরিটি কোর্স", days:"দিন", hours:"ঘণ্টা", mins:"মিনিট", secs:"সেকেন্ড", useCode:"কোড ব্যবহার করুন",
-  learnH:"এই কোর্স শেষে আপনি যা করতে পারবেন", learnSub:"শুধু থিওরি নয়, কাজের দক্ষতা। প্রতিটি দক্ষতা নিরাপদ ল্যাবে বা আপনার নিজের অ্যাকাউন্টে প্র্যাকটিস করবেন।",
-  goalH:"আপনার সমস্যা দিয়ে শুরু করুন", goalSub:"মানুষ নানা কারণে কোর্সে আসে। আপনার কারণটি খুঁজে নিন, দেখুন কোন মডিউলে তা শেখানো হয়।",
-  curH:"সম্পূর্ণ কারিকুলাম, মডিউল ধরে ধরে", curSub:"শেখার সঠিক ক্রমে সাজানো ১০টি মডিউল। যেকোনো মডিউলে ক্লিক করে বিষয়গুলো দেখুন।",
-  revH:"শিক্ষার্থীরা কী বলছেন",
-  ethH:"প্রথম ক্লাস থেকেই নৈতিক ও আইনসম্মত",
-  ethP:"আক্রমণকারীর কৌশল শেখানো হয় যাতে আপনি প্রতিরক্ষা করতে পারেন। সব প্র্যাকটিস হবে আলাদা ল্যাবে অথবা আপনার নিজের অ্যাকাউন্ট ও সিস্টেমে। অন্য কারও অ্যাকাউন্ট বা ওয়েবসাইটে তার লিখিত অনুমতি ছাড়া ঢোকার চেষ্টা আমরা শেখাই না, আপনিও কখনো করবেন না। এটি বেআইনি।",
-  payH:"ধাপে ধাপে পেমেন্টের নিয়ম", paySub:"যে মাধ্যমে স্বাচ্ছন্দ্য বোধ করেন সেটি বেছে নিন। প্রতিটির ধাপ পরিষ্কার দেওয়া আছে। পেমেন্ট শেষে হোয়াটসঅ্যাপে রসিদ পাঠান, আমরা আপনাকে কোর্সের অ্যাক্সেস পাঠাব।",
-  n1h:"কুপন কোড", n1p:"কুপন আছে? এনরোল করার সময় লিখুন। কাউন্টডাউন শেষ হওয়া পর্যন্ত DEC2026 কোডে ৩০% ছাড়।",
-  n2h:"রেফারেল কোড", n2p:"কেউ আপনাকে রেফার করেছেন? চেকআউটে তাঁর রেফারেল কোড লিখুন, তিনি ক্রেডিট পাবেন।",
-  n3h:"পেমেন্টের পরে", n3p:"হোয়াটসঅ্যাপে রসিদ বা ট্রানজ্যাকশন আইডি পাঠান। আমরা যাচাই করে আপনাকে অ্যাক্সেস পাঠাব।",
-  faqH:"এনরোলের আগে সাধারণ প্রশ্ন", finH:"অনলাইনে যা গড়েছেন, তা সুরক্ষিত রাখুন",
-  footTag:"ব্যবহারিক সাইবার সিকিউরিটি প্রশিক্ষণ, নৈতিকভাবে শেখানো।", footQ:"প্রশ্ন আছে?", footWa:"হোয়াটসঅ্যাপে মেসেজ করুন", rights:"সর্বস্বত্ব সংরক্ষিত।",
-  dTitle:"কোর্সে এনরোল করুন", d1:"১. আপনার তথ্য", fName:"পুরো নাম", fWa:"হোয়াটসঅ্যাপ নম্বর", fMail:"ইমেইল (কোর্স অ্যাক্সেসের জন্য)",
-  d2:"২. কুপন ও রেফারেল", fCoupon:"কুপন কোড", apply:"প্রয়োগ", fRef:"রেফারেল কোড (ঐচ্ছিক)", d3:"৩. পেমেন্ট মাধ্যম বেছে নিন",
-  offerEndsIn:"অফার শেষ হতে বাকি", offerEnded:"অফারের সময় শেষ", noteLive:"টাইমার শেষ হওয়ার আগে DEC2026 কোড দিলে ৩০% ছাড় পাবেন।", noteEnded:"৩০% অফার শেষ হয়েছে। এখন নিয়মিত মূল্য প্রযোজ্য।",
-  beforeCpn:"কুপন ছাড়ার আগে", withCode:"কোড দিলে", off:"ছাড়", regular:"নিয়মিত মূল্য", copy:"কপি", copied:"কপি হয়েছে", copyNum:"নম্বর কপি",
-  cOk:"কুপন প্রয়োগ হয়েছে। আপনি সাশ্রয় করছেন", cBad:"এই কুপন কোডটি সঠিক নয়।", cExp:"এই কুপনের মেয়াদ শেষ।", cEmpty:"আগে কুপন কোড লিখুন।",
-  sPrice:"কোর্সের মূল্য", sDisc:"কুপন ছাড়", sTotal:"মোট", sPay:"আপনি দেবেন",
-  pickMethod:"পরের ধাপ দেখতে একটি পেমেন্ট মাধ্যম বেছে নিন।",
-  payWith:"পেমেন্ট করুন", s1open:"আপনার", s1send:"অ্যাপ খুলে বেছে নিন", s2:"ঠিক এই পরিমাণ পাঠান", s2to:"এই নম্বরে:", refUse:"অ্যাপ রেফারেন্স চাইলে এটি দিন:",
-  approx:"প্রায়", rateAt:"হারে", perUsd:"প্রতি $1",
-  paidWa:"পেমেন্ট করেছি, হোয়াটসঅ্যাপে জানাই", goPay:"পেমেন্টে যান", paidAlready:"আগেই পেমেন্ট করেছেন? হোয়াটসঅ্যাপে জানান",
-  linkInfo:"আপনি একটি নিরাপদ পেমেন্ট পেজে যাবেন। পেমেন্টের পরে রসিদ হোয়াটসঅ্যাপে পাঠান, আমরা অ্যাক্সেস পাঠাব।",
-  needInfo:"আগে আপনার নাম ও হোয়াটসঅ্যাপ নম্বর লিখুন।",
-  ownerNum:"মালিকের জন্য নোট: প্রকাশের আগে PAYMENT_METHODS-এ আসল নম্বর বসান।", ownerLink:"মালিকের জন্য নোট: এই পেমেন্ট লিংক এখনো বসানো হয়নি। প্রকাশের আগে PAYMENT_METHODS-এ REPLACE অংশ বদলান।",
-  payNow:"এই মাধ্যমে পেমেন্ট করুন", steps:"ধাপ",
-  finEnds:"অফার শেষ হতে বাকি", finNo:"আজই শুরু করুন।",
-  mHours:"ঘণ্টার পাঠ ও ল্যাব", mMods:"মডিউল", lMods:"১০টি মডিউল", lHours:"৬০+ ঘণ্টার পাঠ ও ল্যাব", lAcc:"কোর্সের সব উপকরণে অ্যাক্সেস", lSup:"হোয়াটসঅ্যাপে আপনার প্রশ্নের সহায়তা", mAcc:"সব উপকরণে অ্যাক্সেস", mSup:"আপনার প্রশ্নের সহায়তা",
-  wa1:"হ্যালো, আমি এনরোল করতে চাই", wa2:"নাম", wa3:"পেমেন্ট করেছি", wa4:"মাধ্যম", wa5:"কুপন", wa6:"রেফারেল", wa7:"রেফারেন্স", wa8:"ট্রানজ্যাকশন আইডি"
- }
-};
-
 const OUTCOMES = [
- {h:{en:"Lock down Facebook, Instagram and TikTok",bn:"ফেসবুক, ইনস্টাগ্রাম ও টিকটক সুরক্ষিত করুন"},
-  p:{en:"Set up the right login protection on your accounts and pages so a stolen password alone is not enough.",bn:"আপনার অ্যাকাউন্ট ও পেজে সঠিক লগইন সুরক্ষা বসান, যাতে শুধু পাসওয়ার্ড চুরি হলেই ঢোকা না যায়।"}},
- {h:{en:"Spot phishing and scams",bn:"ফিশিং ও স্ক্যাম চিনুন"},
-  p:{en:"Recognize fake login pages, fake support messages and dangerous links before you click.",bn:"ক্লিক করার আগেই ভুয়া লগইন পেজ, ভুয়া সাপোর্ট মেসেজ ও বিপজ্জনক লিংক চিনুন।"}},
- {h:{en:"Recover a hacked account",bn:"হ্যাক হওয়া অ্যাকাউন্ট ফিরে পান"},
-  p:{en:"Follow the right steps in the first hour, use official recovery routes, and close the door that was used.",bn:"প্রথম ঘণ্টায় কী করবেন, অফিসিয়াল রিকভারি কীভাবে করবেন এবং যে পথে ঢুকেছিল তা কীভাবে বন্ধ করবেন তা জানুন।"}},
- {h:{en:"Secure a website",bn:"ওয়েবসাইট সুরক্ষিত করুন"},
-  p:{en:"Harden a WordPress or custom site, set up backups that work, and clean up after an attack.",bn:"ওয়ার্ডপ্রেস বা কাস্টম সাইট হার্ডেন করুন, কার্যকর ব্যাকআপ রাখুন এবং আক্রমণের পরে পরিষ্কার করুন।"}},
- {h:{en:"Test systems you own",bn:"নিজের সিস্টেম টেস্ট করুন"},
-  p:{en:"Use the tools professionals use to find weaknesses in your own sites and labs, the ethical way.",bn:"পেশাদারদের ব্যবহৃত টুল দিয়ে নিজের সাইট ও ল্যাবের দুর্বলতা খুঁজুন, নৈতিক পথে।"}},
- {h:{en:"Write a clear security report",bn:"পরিষ্কার সিকিউরিটি রিপোর্ট লিখুন"},
-  p:{en:"Explain what you found, how serious it is and how to fix it, in a form a client or employer can use.",bn:"কী পেলেন, কতটা গুরুতর এবং কীভাবে ঠিক হবে, তা ক্লায়েন্ট বা নিয়োগকর্তার কাজে লাগার মতো করে লিখুন।"}}
+ {i:"M12 3 4 6v6c0 5 3.4 8.4 8 9 4.6-.6 8-4 8-9V6l-8-3Z",h:"Lock down Facebook, Instagram and TikTok",p:"Set up login protection on your accounts and pages so a stolen password alone is not enough."},
+ {i:"M3 12s3.6-7 9-7 9 7 9 7-3.6 7-9 7-9-7-9-7Zm9 3a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",h:"Spot phishing and scams",p:"Recognize fake login pages, fake support messages and dangerous links before you click."},
+  {i:"M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3M18 3v4h-4M6 21v-4h4",h:"Recover a hacked account",p:"Know what to do in the first hour, use official recovery routes, and close the door that was used."},
+ {i:"M3 5h18v14H3zM3 9h18M7 7h.01M10 7h.01",h:"Secure a website",p:"Harden a WordPress or custom site, keep backups that work, and clean up after an attack."},
+ {i:"M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12",h:"Test systems you own",p:"Use professional tools to find weaknesses in your own sites and labs, the ethical way."},
+ {i:"M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7",h:"Write a clear security report",p:"Explain what you found, how serious it is and how to fix it, in a form a client or employer can use."}
+];
+
+const ATTACKS = [
+ {t:"Fake login page", n:["Attacker","Fake page","You","Your account"],
+  a:["The attacker copies a real login page.","You get a link that looks real.","You type your password into the copy.","The attacker uses it to log in as you."],
+  d:"You learn to spot a fake page in seconds, check where a link really leads, and turn on login protection so a stolen password is not enough. (Modules 2 and 4)"},
+ {t:"Reused password", n:["Data leak","Password list","Attacker's tool","Your other account"],
+  a:["A site you used gets breached and passwords leak.","The attacker gets a list of emails and passwords.","Tools try them on Facebook, Instagram and TikTok.","If you reused the password, the login works."],
+  d:"You learn to use unique passwords with a password manager, check whether your details were leaked, and add a second login step everywhere. (Module 4)"},
+ {t:"Risky app or extension", n:["Risky app","Your session","Attacker","Your page"],
+  a:["You install an app or extension from an unknown maker.","It gets access to your logged-in session.","The attacker reuses that access without your password.","They change settings or post as you."],
+  d:"You learn to review connected apps and active sessions, remove access you do not recognize, and lock down admin roles on pages. (Modules 2 and 3)"}
 ];
 
 const GOALS = [
- {q:{en:"My Facebook or Instagram page keeps getting attacked.",bn:"আমার ফেসবুক বা ইনস্টাগ্রাম পেজে বারবার আক্রমণ হয়।"},
-  a:{en:"Social account security, recovery, passwords and 2FA.",bn:"সোশ্যাল অ্যাকাউন্ট সিকিউরিটি, রিকভারি, পাসওয়ার্ড ও 2FA।"}, mods:[2,3,4]},
- {q:{en:"I run a business and sell through social media and my website.",bn:"আমি সোশ্যাল মিডিয়া ও ওয়েবসাইটে ব্যবসা করি।"},
-  a:{en:"Protect ad accounts and pages, secure your site, learn what to do after an attack.",bn:"অ্যাড অ্যাকাউন্ট ও পেজ সুরক্ষা, ওয়েবসাইট সিকিউরিটি, আক্রমণের পরে করণীয়।"}, mods:[2,6,9]},
- {q:{en:"I manage websites for clients.",bn:"আমি ক্লায়েন্টদের ওয়েবসাইট দেখাশোনা করি।"},
-  a:{en:"Website hardening, web testing basics and clear reporting.",bn:"ওয়েবসাইট হার্ডেনিং, ওয়েব টেস্টিংয়ের মূল বিষয় ও পরিষ্কার রিপোর্টিং।"}, mods:[6,8,10]},
- {q:{en:"I want a career in cyber security.",bn:"আমি সাইবার সিকিউরিটিতে ক্যারিয়ার গড়তে চাই।"},
-  a:{en:"The full path: foundations, networking, ethical hacking, defense and a home lab.",bn:"পুরো পথ: ভিত্তি, নেটওয়ার্কিং, ইথিক্যাল হ্যাকিং, ডিফেন্স ও হোম ল্যাব।"}, mods:[1,5,7,8,9,10]},
- {q:{en:"I just want to keep my own accounts safe.",bn:"আমি শুধু নিজের অ্যাকাউন্টগুলো নিরাপদ রাখতে চাই।"},
-  a:{en:"Start with modules 1 to 4. You can stop there.",bn:"১ থেকে ৪ নম্বর মডিউল দিয়ে শুরু করুন। চাইলে ওখানেই থামতে পারেন।"}, mods:[1,2,3,4]}
+ {q:"My Facebook or Instagram page keeps getting attacked.",a:"Social account security, recovery, passwords and 2FA.",m:[2,3,4]},
+ {q:"I run a business and sell through social media and my website.",a:"Protect ad accounts and pages, secure your site, know what to do after an attack.",m:[2,6,9]},
+ {q:"I manage websites for clients.",a:"Website hardening, web testing basics and clear reporting.",m:[6,8,10]},
+ {q:"I want a career in cyber security.",a:"The full path: foundations, networking, ethical hacking, defense and a home lab.",m:[1,5,7,8,9,10]},
+ {q:"I just want to keep my own accounts safe.",a:"Start with modules 1 to 4. You can stop there.",m:[1,2,3,4]}
 ];
 
 const MODULES = [
- {t:{en:"Cyber security foundations",bn:"সাইবার সিকিউরিটির ভিত্তি"},
-  d:{en:"How devices, accounts, data and the internet work, and what threats look like in plain language.",bn:"ডিভাইস, অ্যাকাউন্ট, ডেটা ও ইন্টারনেট কীভাবে কাজ করে এবং হুমকিগুলো সহজ ভাষায় কেমন, তা বোঝা।"},
-  l:{en:["Threats, vulnerabilities and risk","How the internet and browsers work","Types of attackers and their goals","Malware and social engineering basics","Setting up your safe practice lab"],
-     bn:["হুমকি, দুর্বলতা ও ঝুঁকি","ইন্টারনেট ও ব্রাউজার কীভাবে কাজ করে","আক্রমণকারীদের ধরন ও লক্ষ্য","ম্যালওয়্যার ও সোশ্যাল ইঞ্জিনিয়ারিংয়ের মূল কথা","নিরাপদ প্র্যাকটিস ল্যাব তৈরি"]}},
- {t:{en:"Facebook, Instagram and TikTok account security",bn:"ফেসবুক, ইনস্টাগ্রাম ও টিকটক অ্যাকাউন্ট সিকিউরিটি"},
-  d:{en:"See how accounts get taken over, using your own test accounts, then lock every door.",bn:"নিজের টেস্ট অ্যাকাউন্টে দেখুন অ্যাকাউন্ট কীভাবে দখল হয়, তারপর প্রতিটি দরজা বন্ধ করুন।"},
-  l:{en:["How takeovers happen: phishing, fake login pages, reused passwords, risky apps and stolen sessions","Two-factor login and login alerts, set up correctly","Securing business pages, admin roles and ad accounts","Fake support and impersonation scams","Privacy settings that matter"],
-     bn:["দখল কীভাবে হয়: ফিশিং, ভুয়া লগইন পেজ, একই পাসওয়ার্ড বারবার ব্যবহার, ঝুঁকিপূর্ণ অ্যাপ ও সেশন চুরি","টু-ফ্যাক্টর লগইন ও লগইন অ্যালার্ট, সঠিকভাবে চালু করা","বিজনেস পেজ, অ্যাডমিন রোল ও অ্যাড অ্যাকাউন্ট সুরক্ষা","ভুয়া সাপোর্ট ও ইমপার্সোনেশন স্ক্যাম","যে প্রাইভেসি সেটিংস গুরুত্বপূর্ণ"]}},
- {t:{en:"Recovering a hacked account",bn:"হ্যাক হওয়া অ্যাকাউন্ট রিকভারি"},
-  d:{en:"A calm, step-by-step plan for the first hour and the days after.",bn:"প্রথম ঘণ্টা ও পরের কয়েক দিনের শান্ত, ধাপে ধাপে পরিকল্পনা।"},
-  l:{en:["First-hour checklist","Official recovery routes and what proof to prepare","Reporting and evidence","Finding out how the attacker got in","Cleaning up and preventing a repeat"],
-     bn:["প্রথম ঘণ্টার চেকলিস্ট","অফিসিয়াল রিকভারি পথ ও কী প্রমাণ তৈরি রাখবেন","রিপোর্টিং ও প্রমাণ সংরক্ষণ","আক্রমণকারী কীভাবে ঢুকেছিল তা খুঁজে বের করা","পরিষ্কার করা ও পুনরাবৃত্তি ঠেকানো"]}},
- {t:{en:"Passwords, 2FA and identity protection",bn:"পাসওয়ার্ড, 2FA ও পরিচয় সুরক্ষা"},
-  d:{en:"The habits and tools that stop most account attacks.",bn:"যেসব অভ্যাস ও টুল বেশিরভাগ অ্যাকাউন্ট আক্রমণ ঠেকায়।"},
-  l:{en:["Password managers and passkeys","Securing your email, the key to every account","SIM swap risk and how to reduce it","Backup codes and recovery options","Safe use of public Wi-Fi and shared devices"],
-     bn:["পাসওয়ার্ড ম্যানেজার ও পাসকি","ইমেইল সুরক্ষা, যা সব অ্যাকাউন্টের চাবি","সিম সোয়াপের ঝুঁকি ও কমানোর উপায়","ব্যাকআপ কোড ও রিকভারি অপশন","পাবলিক ওয়াই-ফাই ও শেয়ার্ড ডিভাইসের নিরাপদ ব্যবহার"]}},
- {t:{en:"Networking and device security",bn:"নেটওয়ার্কিং ও ডিভাইস সিকিউরিটি"},
-  d:{en:"Understand traffic well enough to notice what looks wrong.",bn:"ট্রাফিক এমনভাবে বোঝা যাতে কোনটা অস্বাভাবিক তা ধরতে পারেন।"},
-  l:{en:["TCP/IP, DNS and HTTP","Reading packets with Wireshark","Firewalls, VPNs and router hardening","Scanning your own network with Nmap","Securing phones and computers"],
-     bn:["TCP/IP, DNS ও HTTP","Wireshark দিয়ে প্যাকেট পড়া","ফায়ারওয়াল, VPN ও রাউটার হার্ডেনিং","Nmap দিয়ে নিজের নেটওয়ার্ক স্ক্যান","ফোন ও কম্পিউটার সুরক্ষা"]}},
- {t:{en:"Website security",bn:"ওয়েবসাইট সিকিউরিটি"},
-  d:{en:"How websites get hacked and how to harden them, including WordPress.",bn:"ওয়েবসাইট কীভাবে হ্যাক হয় এবং ওয়ার্ডপ্রেসসহ কীভাবে হার্ডেন করবেন।"},
-  l:{en:["Common causes: outdated plugins, weak logins, bad permissions","WordPress hardening step by step","SSL, security headers and firewalls","Backups you can actually restore","Finding and removing malware"],
-     bn:["সাধারণ কারণ: পুরোনো প্লাগইন, দুর্বল লগইন, ভুল পারমিশন","ধাপে ধাপে ওয়ার্ডপ্রেস হার্ডেনিং","SSL, সিকিউরিটি হেডার ও ফায়ারওয়াল","যে ব্যাকআপ সত্যিই রিস্টোর করা যায়","ম্যালওয়্যার খুঁজে বের করা ও মুছে ফেলা"]}},
- {t:{en:"Ethical hacking basics",bn:"ইথিক্যাল হ্যাকিংয়ের মূল বিষয়"},
-  d:{en:"The professional testing process, practiced only in labs and on systems you own.",bn:"পেশাদার টেস্টিং প্রক্রিয়া, যা শুধু ল্যাবে ও আপনার নিজের সিস্টেমে প্র্যাকটিস করবেন।"},
-  l:{en:["Scope, rules and written permission","Reconnaissance and enumeration","Vulnerability scanning and checking results","Working with Kali Linux","Password strength testing in a lab"],
-     bn:["স্কোপ, নিয়ম ও লিখিত অনুমতি","রিকন ও এনুমারেশন","ভালনারেবিলিটি স্ক্যান ও ফলাফল যাচাই","Kali Linux নিয়ে কাজ","ল্যাবে পাসওয়ার্ডের শক্তি পরীক্ষা"]}},
- {t:{en:"Web application testing",bn:"ওয়েব অ্যাপ্লিকেশন টেস্টিং"},
-  d:{en:"Find the bugs that show up most often in real websites, in practice labs.",bn:"বাস্তব ওয়েবসাইটে সবচেয়ে বেশি পাওয়া বাগগুলো প্র্যাকটিস ল্যাবে খুঁজুন।"},
-  l:{en:["OWASP Top 10 hands-on","Injection, XSS and CSRF","Login and access control flaws","API security basics","Testing with Burp Suite"],
-     bn:["OWASP Top 10 হাতে-কলমে","ইনজেকশন, XSS ও CSRF","লগইন ও অ্যাক্সেস কন্ট্রোলের ত্রুটি","API সিকিউরিটির মূল কথা","Burp Suite দিয়ে টেস্টিং"]}},
- {t:{en:"Detection and incident response",bn:"শনাক্তকরণ ও ইনসিডেন্ট রেসপন্স"},
-  d:{en:"How security teams notice an attack and respond to it.",bn:"সিকিউরিটি টিম কীভাবে আক্রমণ ধরে এবং সাড়া দেয়।"},
-  l:{en:["Reading logs and alerts","Basic SOC workflow","Incident response steps","Containing and recovering","Writing an incident report"],
-     bn:["লগ ও অ্যালার্ট পড়া","বেসিক SOC ওয়ার্কফ্লো","ইনসিডেন্ট রেসপন্সের ধাপ","আক্রমণ আটকানো ও ঘুরে দাঁড়ানো","ইনসিডেন্ট রিপোর্ট লেখা"]}},
- {t:{en:"Your home lab and next steps",bn:"আপনার হোম ল্যাব ও পরবর্তী ধাপ"},
-  d:{en:"Keep practicing after the course and plan what to learn next.",bn:"কোর্সের পরেও প্র্যাকটিস চালিয়ে যান এবং পরে কী শিখবেন তার পরিকল্পনা করুন।"},
-  l:{en:["Building a home lab","Writing professional security reports","Building a simple portfolio","Certification roadmap","Where to practice legally"],
-     bn:["হোম ল্যাব তৈরি","পেশাদার সিকিউরিটি রিপোর্ট লেখা","সহজ পোর্টফোলিও তৈরি","সার্টিফিকেশনের রোডম্যাপ","আইনসম্মতভাবে কোথায় প্র্যাকটিস করবেন"]}}
+ {k:"def",kt:"Foundations",t:"Cyber security foundations",d:"How devices, accounts, data and the internet work, and what threats look like in plain language.",l:["Threats, vulnerabilities and risk","How the internet and browsers work","Types of attackers and their goals","Malware and social engineering basics","Setting up your safe practice lab"]},
+ {k:"def",kt:"Defense",t:"Facebook, Instagram and TikTok account security",d:"See how accounts get taken over, using your own test accounts, then lock every door.",l:["How takeovers happen: phishing, fake login pages, reused passwords, risky apps, stolen sessions","Two-factor login and login alerts, set up correctly","Securing business pages, admin roles and ad accounts","Fake support and impersonation scams","Privacy settings that matter"]},
+ {k:"rec",kt:"Recovery",t:"Recovering a hacked account",d:"A calm, step-by-step plan for the first hour and the days after.",l:["First-hour checklist","Official recovery routes and what proof to prepare","Reporting and evidence","Finding out how the attacker got in","Cleaning up and preventing a repeat"]},
+ {k:"def",kt:"Defense",t:"Passwords, 2FA and identity protection",d:"The habits and tools that stop most account attacks.",l:["Password managers and passkeys","Securing your email, the key to every account","SIM swap risk and how to reduce it","Backup codes and recovery options","Safe use of public Wi-Fi and shared devices"]},
+ {k:"def",kt:"Foundations",t:"Networking and device security",d:"Understand traffic well enough to notice what looks wrong.",l:["TCP/IP, DNS and HTTP","Reading packets with Wireshark","Firewalls, VPNs and router hardening","Scanning your own network with Nmap","Securing phones and computers"]},
+ {k:"def",kt:"Defense",t:"Website security",d:"How websites get hacked and how to harden them, including WordPress.",l:["Common causes: outdated plugins, weak logins, bad permissions","WordPress hardening step by step","SSL, security headers and firewalls","Backups you can actually restore","Finding and removing malware"]},
+ {k:"off",kt:"Lab only",t:"Ethical hacking basics",d:"The professional testing process, practiced only in labs and on systems you own.",l:["Scope, rules and written permission","Reconnaissance and enumeration","Vulnerability scanning and checking results","Working with Kali Linux","Password strength testing in a lab"]},
+ {k:"off",kt:"Lab only",t:"Web application testing",d:"Find the bugs that show up most often in real websites, in practice labs.",l:["OWASP Top 10 hands-on","Injection, XSS and CSRF","Login and access control flaws","API security basics","Testing with Burp Suite"]},
+ {k:"rec",kt:"Response",t:"Detection and incident response",d:"How security teams notice an attack and respond to it.",l:["Reading logs and alerts","Basic SOC workflow","Incident response steps","Containing and recovering","Writing an incident report"]},
+ {k:"def",kt:"Career",t:"Your home lab and next steps",d:"Keep practicing after the course and plan what to learn next.",l:["Building a home lab","Writing professional security reports","Building a simple portfolio","Certification roadmap","Where to practice legally"]}
 ];
 
-/* "What is included" tiles. Edit the numbers to match your real course. */
-const INCLUDED = [
- {b:"10", k:"mMods"}, {b:"60+", k:"mHours"}, {b:"Full", k:"mAcc"}, {b:"WhatsApp", k:"mSup"}
+const QUIZ = [
+ "Do you use the same password on more than one account?",
+ "Is two-factor login turned OFF on at least one of your Facebook, Instagram or TikTok accounts?",
+ "Do you click links in messages or emails without checking where they lead?",
+ "Is the email address linked to your accounts without two-factor login?",
+ "Do you log in on shared computers or public Wi-Fi?",
+ "Have you installed an app, plugin or extension without checking who made it?"
+];
+
+const AFTER = [
+ ["Order received","You see your order number on screen right away, and a confirmation email is sent to you."],
+ ["Payment confirmed","Your payment provider emails you a receipt. We confirm the payment on our side."],
+ ["Access sent","We email your course access to the address you entered, within "+SITE.accessTime+" of confirmed payment."],
+ ["Start learning","Open Module 1 and follow the order. Ask questions any time on live chat."]
 ];
 
 const FAQ = [
- {q:{en:"Do I need any experience?",bn:"আগে কোনো অভিজ্ঞতা লাগবে?"},
-  a:{en:"No. The course starts from the basics and moves up step by step. If you can use a phone and a computer, you can start.",bn:"না। কোর্স একদম গোড়া থেকে শুরু হয়ে ধাপে ধাপে এগোয়। ফোন ও কম্পিউটার চালাতে পারলেই শুরু করা যায়।"}},
- {q:{en:"Will this teach me to hack other people's accounts?",bn:"এই কোর্সে কি অন্যের অ্যাকাউন্ট হ্যাক করা শেখানো হবে?"},
-  a:{en:"No. You learn how attacks work so you can stop them. Practice happens in labs and on accounts and systems you own. Accessing someone else's account or website without permission is illegal, and we do not teach it.",bn:"না। আক্রমণ কীভাবে কাজ করে তা শেখানো হয় যাতে আপনি ঠেকাতে পারেন। প্র্যাকটিস হবে ল্যাবে ও আপনার নিজের অ্যাকাউন্ট বা সিস্টেমে। অনুমতি ছাড়া অন্যের অ্যাকাউন্ট বা ওয়েবসাইটে ঢোকা বেআইনি, আমরা তা শেখাই না।"}},
- {q:{en:"How does the 30% discount work?",bn:"৩০% ছাড় কীভাবে পাব?"},
-  a:{en:"Enter the code DEC2026 when you enroll. It works until the countdown on this page reaches zero. After that, the regular price applies.",bn:"এনরোলের সময় DEC2026 কোড লিখুন। এই পেজের কাউন্টডাউন শূন্য হওয়া পর্যন্ত কোডটি কাজ করবে। এরপর নিয়মিত মূল্য প্রযোজ্য।"}},
- {q:{en:"How do I get access after paying?",bn:"পেমেন্টের পরে অ্যাক্সেস কীভাবে পাব?"},
-  a:{en:"Send your receipt or transaction ID on WhatsApp. We confirm your payment and send your course access.",bn:"হোয়াটসঅ্যাপে রসিদ বা ট্রানজ্যাকশন আইডি পাঠান। আমরা পেমেন্ট যাচাই করে আপনাকে কোর্সের অ্যাক্সেস পাঠাব।"}},
- {q:{en:"Can I use a referral code?",bn:"রেফারেল কোড ব্যবহার করা যাবে?"},
-  a:{en:"Yes. If someone referred you, enter their code in the referral box when you enroll, or open the link they shared.",bn:"হ্যাঁ। কেউ আপনাকে রেফার করলে এনরোলের সময় রেফারেল বক্সে তাঁর কোড লিখুন, অথবা তাঁর পাঠানো লিংকটি খুলুন।"}},
- {q:{en:"Is there a refund?",bn:"রিফান্ড আছে?"},
-  a:{en:"Edit this answer with your own refund policy.",bn:"এই উত্তরে আপনার নিজের রিফান্ড নীতি লিখুন।"}}
+ ["Do I need any experience?","No. The course starts from the basics and moves up step by step. If you can use a phone and a computer, you can start."],
+ ["Will this teach me to hack other people's accounts?","No. You learn how attacks work so you can stop them. Practice happens in labs and on accounts and systems you own. Accessing someone else's account or website without permission is illegal, and we do not teach it."],
+ ["How does the 30% discount work?","Enter the code DEC2026 when you enroll. It works until the countdown on this page reaches zero. After that, the regular price applies."],
+ ["How do I get access after paying?","After your payment is confirmed, we email your course access to the address you entered. This usually happens within "+SITE.accessTime+"."],
+ ["What payment methods can I use?","Card or online banking, and Payoneer. Both open the provider's own secure payment page."],
+ ["Can I use a referral code?","Yes. If someone referred you, enter their code in the referral box when you enroll, or open the link they shared."],
+ ["Is there a refund?","Edit this answer with your own refund policy."]
 ];
 /* ===================================================================== */
 
-const $ = (s, r=document) => r.querySelector(s);
-const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const el = (tag, attrs={}, ...kids) => {
-  const n = document.createElement(tag);
-  for (const [k,v] of Object.entries(attrs)) {
-    if (k === "class") n.className = v;
-    else if (k === "text") n.textContent = v;
-    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
-    else n.setAttribute(k, v);
-  }
-  kids.flat().forEach(c => n.append(c));
-  return n;
-};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const el=(tag,attrs={},...kids)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="class")n.className=v;else if(k==="text")n.textContent=v;else if(k.startsWith("on"))n.addEventListener(k.slice(2),v);else n.setAttribute(k,v)}kids.flat().forEach(c=>n.append(c));return n};
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const money = n => "$"+Math.round(n).toLocaleString("en-US");
+const FULL = COURSE.price, END = new Date(COURSE.offerEnds).getTime();
+const live = () => Date.now() < END;
+const CODE = COUPONS[0].code, PCT = COUPONS[0].percent;
+const DISC = Math.round(FULL*(1-PCT/100));
 
-let lang = SITE.language;
-try { const s = localStorage.getItem("cc-lang"); if (s==="en"||s==="bn") lang = s; } catch(e){}
-const tx = k => (TXT[lang][k] ?? TXT.en[k] ?? k);
-const L = o => o[lang] ?? o.en;
-
-const SYM = {USD:"$", BDT:"৳"};
-const fmt = (n, cur=SITE.currency) => SYM[cur] + Math.round(n).toLocaleString("en-US");
-const convert = (usdOrBdt, toCur) => {
-  if (toCur === SITE.currency) return usdOrBdt;
-  if (SITE.currency === "USD" && toCur === "BDT") return usdOrBdt * SITE.bdtRate;
-  if (SITE.currency === "BDT" && toCur === "USD") return usdOrBdt / SITE.bdtRate;
-  return usdOrBdt;
-};
-
-const END = new Date(COURSE.offerEnds).getTime();
-const offerLive = () => Date.now() < END;
-const FULL = COURSE.price;
-const offerPercent = () => { const c = COUPONS.find(c=>c.code==="DEC2026") || COUPONS[0]; return c ? c.percent : 0; };
-const OFFER_CODE = (COUPONS[0]||{}).code || "";
-
-/* ---------- static text ---------- */
-function applyText(){
-  document.documentElement.lang = lang;
-  $$("[data-i]").forEach(n => { n.textContent = tx(n.dataset.i); });
-  $$("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===lang ? "true":"false"));
-  $("#barCode").textContent = tx("useCode") + ": " + OFFER_CODE;
-  $("#heroCode").textContent = OFFER_CODE;
-  renderPrice(); renderBuyList(); renderOutcomes(); renderGoals(); renderMods(); renderInc(); renderReviews(); renderPay(); renderFaq(); tick();
-  if (dlg.open) { renderMethods(); renderSummary(); renderMethod(); $("#cMsg").textContent=""; }
-}
-
+/* ---------- prices and codes ---------- */
 function renderPrice(){
-  const live = offerLive(), pct = offerPercent();
-  const disc = FULL * (1 - pct/100);
-  $("#pNow").textContent = fmt(FULL);
-  $("#pOld").textContent = "";
-  $("#pSub").textContent = "";
-  if (live){
-    $("#pSub").append(document.createTextNode(tx("withCode")+" "+OFFER_CODE+": "));
-    $("#pSub").append(el("b",{text:fmt(disc)+" ("+pct+"% "+tx("off")+")"}));
-  }
-  $("#buycard").classList.toggle("ended", !live);
+  const on = live();
+  $("#pNow").textContent = money(FULL);
+  const sub = $("#pSub"); sub.textContent="";
+  if(on){ sub.append(document.createTextNode("With code "+CODE+": "), el("b",{text:money(DISC)+" ("+PCT+"% off)"})); }
+  $("#heroPrice").textContent = on ? "from "+money(DISC)+" with code "+CODE : money(FULL);
+  $("#stP").textContent = on ? money(DISC) : money(FULL);
+  $("#stO").textContent = on ? money(FULL) : "";
+  $("#priceBox").classList.toggle("ended", !on);
 }
-function renderBuyList(){
-  const ul = $("#bcList"); ul.textContent="";
-  ["lMods","lHours","lAcc","lSup"].forEach(k=>ul.append(el("li",{text:tx(k)})));
-}
-function renderOutcomes(){
-  const g=$("#outGrid"); g.textContent="";
-  OUTCOMES.forEach(o=>g.append(el("div",{},el("h3",{text:L(o.h)}),el("p",{text:L(o.p)}))));
-}
-function renderGoals(){
-  const g=$("#goalList"); g.textContent="";
-  GOALS.forEach(x=>{
-    const links = el("p",{}, document.createTextNode(L(x.a)+" "));
-    x.mods.forEach((m,i)=>{ links.append(el("a",{href:"#mod"+m,onclick:()=>{const d=$("#mod"+m); if(d) d.open=true;},text:(lang==="bn"?"মডিউল ":"Module ")+m})); if(i<x.mods.length-1) links.append(document.createTextNode(", ")); });
-    g.append(el("div",{class:"goal"}, el("q",{text:L(x.q)}), links));
-  });
-}
-function renderMods(){
-  const g=$("#mods"); g.textContent="";
-  MODULES.forEach((m,i)=>{
-    const d = el("details",{class:"mod",id:"mod"+(i+1)});
-    d.append(el("summary",{}, el("span",{class:"n",text:i+1}), el("h3",{text:L(m.t)}), el("span",{class:"pm","aria-hidden":"true"})),
-      el("p",{class:"d",text:L(m.d)}), el("ul",{}, ...L(m.l).map(t=>el("li",{text:t}))));
-    g.append(d);
-  });
-  if (!g.querySelector("details[open]")) g.firstElementChild.open = true;
-}
-function renderInc(){
-  const g=$("#inc"); g.textContent="";
-  INCLUDED.forEach(i=>g.append(el("div",{}, el("b",{text:i.b}), el("span",{text:tx(i.k)}))));
-}
-function renderReviews(){
-  const has = REVIEWS.length>0;
-  $("#reviews").hidden = !has; $("#navRev").hidden = !has;
-  const g=$("#revGrid"); g.textContent="";
-  REVIEWS.forEach(r=>g.append(el("figure",{class:"rev"}, el("p",{text:"“"+L(r.text)+"”"}), el("footer",{}, el("b",{text:r.name}), document.createTextNode(r.place||"")))));
-}
-function renderFaq(){
-  const g=$("#faqList"); g.textContent="";
-  FAQ.forEach(f=>g.append(el("details",{}, el("summary",{text:L(f.q)}), el("p",{text:L(f.a)}))));
-}
-
-/* ---------- payment section (page) ---------- */
-function stepsFor(m, amtText){
-  if (m.type==="manual") return lang==="bn"
-    ? ["আপনার "+m.name+" অ্যাপ খুলে "+(m.kind||"Send Money")+" বেছে নিন।","নম্বর: "+m.number+"। পরিমাণ: "+amtText+"।","সফল হলে ট্রানজ্যাকশন আইডি হোয়াটসঅ্যাপে পাঠান।"]
-    : ["Open your "+m.name+" app and choose "+(m.kind||"Send Money")+".","Number: "+m.number+". Amount: "+amtText+".","When it succeeds, send the transaction ID on WhatsApp."];
-  return lang==="bn"
-    ? ["“পেমেন্ট করুন” চাপুন এবং আপনার তথ্য দিন।","নিরাপদ পেমেন্ট পেজে কার্ড বা অ্যাকাউন্ট দিয়ে পেমেন্ট সম্পন্ন করুন।","রসিদ হোয়াটসঅ্যাপে পাঠান, আমরা অ্যাক্সেস পাঠাব।"]
-    : ["Select Pay now and enter your details.","Complete the payment on the secure payment page.","Send the receipt on WhatsApp and we send your access."];
-}
-function renderPay(){
-  const g=$("#pGrid"); g.textContent="";
-  PAYMENT_METHODS.forEach(m=>{
-    const amt = convert(FULL, m.currency);
-    const amtText = fmt(amt, m.currency) + (m.currency!==SITE.currency ? " ("+tx("approx")+" "+fmt(FULL)+", "+tx("beforeCpn")+")" : " ("+tx("beforeCpn")+")");
-    g.append(el("div",{class:"pcard"},
-      el("h3",{text:m.name}), el("div",{class:"who",text:L(m.who)}),
-      el("ol",{}, ...stepsFor(m,amtText).map(s=>el("li",{text:s}))),
-      el("button",{class:"btn "+(m.type==="link"?"blue":""),type:"button",onclick:()=>openDlg(m.id)},tx("payNow"))));
-  });
-}
+$$("#barCode,#priceCode").forEach(b=>b.textContent=CODE);
 
 /* ---------- countdown ---------- */
 const pad = n => String(n).padStart(2,"0");
 function tick(){
-  const left = END - Date.now();
-  const live = left > 0;
-  const s = Math.max(0, Math.floor(left/1000));
-  const d = Math.floor(s/86400), h = Math.floor(s%86400/3600), m = Math.floor(s%3600/60), sec = s%60;
-  $("#cdD").textContent = pad(d); $("#cdH").textContent = pad(h); $("#cdM").textContent = pad(m); $("#cdS").textContent = pad(sec);
-  $("#cdNote").textContent = live ? tx("noteLive") : tx("noteEnded");
-  $("#barTimer").textContent = live ? (tx("offerEndsIn")+" "+d+(lang==="bn"?" দিন ":"d ")+pad(h)+":"+pad(m)+":"+pad(sec)) : tx("offerEnded");
-  $("#offerBar .codechip").hidden = !live;
-  $("#heroCode").closest(".coupon-box").hidden = !live;
-  $("#finP").textContent = live ? tx("finEnds")+" "+d+(lang==="bn"?" দিন ":"d ")+pad(h)+":"+pad(m)+":"+pad(sec) : tx("finNo");
-  $("#buycard").classList.toggle("ended", !live);
-  if (!live && state.coupon && state.coupon.ends && Date.now() > new Date(state.coupon.ends).getTime()){ state.coupon=null; if(dlg.open){renderSummary();renderMethod();} }
-  if (!live) { renderPrice(); }
+  const left=END-Date.now(), on=left>0, s=Math.max(0,Math.floor(left/1000));
+  const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sc=s%60;
+  const map={d:pad(d),h:pad(h),m:pad(m),s:pad(sc)};
+  $$("[data-cd]").forEach(n=>n.textContent=map[n.dataset.cd]);
+  const t = d+"d "+pad(h)+":"+pad(m)+":"+pad(sc);
+  $("#barT").textContent = on ? t : "offer ended";
+  $("#barCode").hidden = !on; $("#priceCode").closest(".cpn").hidden = !on;
+  $("#cdNote").textContent = on ? "Use code "+CODE+" before the timer ends to get "+PCT+"% off." : "The "+PCT+"% offer has ended. The regular price applies.";
+  $("#finT").textContent = on ? "> offer ends in "+t : "> enroll today";
+  if(!on) renderPrice();
 }
 
-/* ---------- enroll dialog ---------- */
-const dlg = $("#dlg");
-const state = { coupon:null, method:null, ref:"" };
-const rnd = () => "CC-" + Math.random().toString(36).slice(2,7).toUpperCase();
-let reference = rnd();
-
-const total = () => state.coupon ? Math.round(FULL * (1 - state.coupon.percent/100)) : FULL;
-const saved = () => FULL - total();
-
-function openDlg(methodId){
-  reference = rnd();
-  state.method = methodId ? PAYMENT_METHODS.find(m=>m.id===methodId) : null;
-  renderMethods(); renderSummary(); renderMethod();
-  dlg.showModal();
-}
-function renderMethods(){
-  const pm=$("#pm"); pm.textContent="";
-  PAYMENT_METHODS.forEach(m=>{
-    const input = el("input",{type:"radio",name:"pm",value:m.id});
-    if (state.method && state.method.id===m.id) input.checked = true;
-    input.addEventListener("change",()=>{state.method=m; renderSummary(); renderMethod();});
-    pm.append(el("label",{}, input, el("span",{text:m.name}), el("small",{text:L(m.who)})));
-  });
-}
-function renderSummary(){
-  const s=$("#sum"); s.textContent="";
-  s.append(el("div",{}, el("span",{text:tx("sPrice")}), el("span",{text:fmt(FULL)})));
-  if (state.coupon) s.append(el("div",{class:"disc"}, el("span",{text:tx("sDisc")+" ("+state.coupon.code+", "+state.coupon.percent+"%)"}), el("span",{text:"−"+fmt(saved())})));
-  s.append(el("div",{class:"tot"}, el("span",{text:tx("sTotal")}), el("strong",{text:fmt(total())})));
-}
-function applyCoupon(){
-  const raw = $("#fCoupon").value.trim().toUpperCase(), msg = $("#cMsg");
-  msg.className = "msg";
-  if (!raw){ msg.textContent = tx("cEmpty"); msg.classList.add("bad"); return; }
-  const c = COUPONS.find(c=>c.code===raw);
-  if (!c){ state.coupon=null; msg.textContent = tx("cBad"); msg.classList.add("bad"); }
-  else if (c.ends && Date.now() > new Date(c.ends).getTime()){ state.coupon=null; msg.textContent = tx("cExp"); msg.classList.add("bad"); }
-  else { state.coupon=c; msg.textContent = tx("cOk")+" "+fmt(FULL - Math.round(FULL*(1-c.percent/100)))+"."; msg.classList.add("ok"); }
-  renderSummary(); renderMethod();
-}
-function info(){
-  const name=$("#fName").value.trim(), wa=$("#fWa").value.trim(), mail=$("#fMail").value.trim();
-  const ref=$("#fRef").value.trim().replace(/[^A-Za-z0-9_-]/g,"");
-  return {name,wa,mail,ref,ok:!!(name&&wa)};
-}
-function waLink(m, amtText){
-  const i = info();
-  const parts = [tx("wa1")+" ("+tx("courseName")+").", tx("wa2")+": "+(i.name||"-"), tx("wa3")+": "+amtText+" "+tx("wa4")+" "+m.name+".",
-    state.coupon ? tx("wa5")+": "+state.coupon.code : "", i.ref ? tx("wa6")+": "+i.ref : "", tx("wa7")+": "+reference, tx("wa8")+": "].filter(Boolean);
-  return "https://wa.me/"+SITE.whatsapp+"?text="+encodeURIComponent(parts.join("\n"));
-}
-function copyText(t,btn){
-  const done=()=>{const o=btn.textContent;btn.textContent=tx("copied");setTimeout(()=>btn.textContent=o,1400)};
-  try{ navigator.clipboard.writeText(t).then(done,done);}catch(e){done();}
-}
-function guard(e, fn){
-  const i = info();
-  if (!i.ok){ e.preventDefault(); const f = i.name ? $("#fWa") : $("#fName"); f.focus(); $("#payBox").prepend(el("p",{class:"warn",text:tx("needInfo")})); setTimeout(()=>{const w=$("#payBox .warn"); if(w&&w.textContent===tx("needInfo")) w.remove();},4000); return false; }
-  return true;
-}
-function renderMethod(){
-  const box=$("#payBox"); box.textContent="";
-  const m = state.method;
-  if (!m){ box.append(el("p",{style:"color:var(--muted)",text:tx("pickMethod")})); return; }
-  const amt = convert(total(), m.currency);
-  const amtText = fmt(amt, m.currency);
-  const cur = m.currency!==SITE.currency;
-  box.append(el("strong",{text:tx("payWith")+" "+m.name}));
-  box.append(el("div",{class:"sum",style:"margin-top:10px"}, el("div",{class:"tot",style:"border:0;margin:0;padding:0"}, el("span",{text:tx("sPay")}), el("strong",{text:amtText}))));
-  if (cur) box.append(el("p",{style:"font-size:14px;color:var(--muted);margin-top:6px",text:tx("approx")+" "+fmt(total())+" "+tx("rateAt")+" ৳"+SITE.bdtRate+" "+tx("perUsd")}));
-  if (m.type==="manual"){
-    const ok = m.number && !/X/i.test(m.number);
-    box.append(
-      el("ol",{}, el("li",{text:tx("s1open")+" "+m.name+" "+tx("s1send")+" "+(m.kind||"Send Money")+"."}), el("li",{text:tx("s2")+" "+amtText+" "+tx("s2to")})),
-      el("div",{class:"copy"}, el("code",{text:m.number}), el("button",{type:"button",text:tx("copyNum"),onclick:e=>copyText(m.number,e.target)})),
-      el("p",{text:tx("refUse")}),
-      el("div",{class:"copy"}, el("code",{text:reference}), el("button",{type:"button",text:tx("copy"),onclick:e=>copyText(reference,e.target)})),
-      ok ? "" : el("p",{class:"warn",text:tx("ownerNum")}),
-      el("a",{class:"btn blue",target:"_blank",rel:"noopener",href:waLink(m,amtText),onclick:e=>{ if(!guard(e)) return; e.currentTarget.href = waLink(m,amtText); }},tx("paidWa"))
-    );
-  } else {
-    let url = (m.url||"").replace(/\{AMOUNT\}/g,encodeURIComponent(Math.round(amt))).replace(/\{COURSE_ID\}/g,encodeURIComponent(COURSE.id));
-    const ok = url && !/REPLACE/i.test(url);
-    box.append(el("p",{text:tx("linkInfo")}));
-    box.append(ok ? el("a",{class:"btn blue",target:"_blank",rel:"noopener noreferrer",href:url,onclick:e=>{guard(e);}},tx("goPay")) : el("p",{class:"warn",text:tx("ownerLink")}));
-    box.append(el("a",{class:"btn alt",target:"_blank",rel:"noopener",href:waLink(m,amtText),onclick:e=>{ if(!guard(e)) return; e.currentTarget.href = waLink(m,amtText); }},tx("paidAlready")));
+/* ---------- terminal simulation ---------- */
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+async function terminal(){
+  const out=$("#termOut");
+  const script=[
+    [["p","attacker@darkweb:~$ "],["","./fake-login --target facebook.com/your.page"]],
+    [["m","[+] copying login page .............. "],["g","done"]],
+    [["m","[+] sending link to victim ........... "],["g","sent"]],
+    [["y","[!] victim typed their password"]],
+    [["m","[+] logging in as victim ............. "],["r","ACCESS GRANTED"]],
+    [["r","    No two-factor login. Account lost."]],
+    [["m","------------------------------------------"]],
+    [["m","# same attack, after Cyber Center training"]],
+    [["m","[+] logging in as victim ............. "],["g","BLOCKED"]],
+    [["g","    Two-factor login required. Attacker stopped."]]
+  ];
+  const render = (lines, caret)=>{ out.textContent=""; lines.forEach(l=>{const d=document.createElement("div");l.forEach(([c,t])=>{const s=document.createElement("span");if(c)s.className=c;s.textContent=t;d.append(s)});out.append(d)}); if(caret){const c=document.createElement("span");c.className="caret";(out.lastElementChild||out).append(c)} };
+  if(reduce){ render(script,false); return; }
+  while(true){
+    const shown=[];
+    for(const line of script){
+      const cur=[]; shown.push(cur);
+      for(const [c,t] of line){
+        const isCmd = c==="" && line[0][0]==="p";
+        if(isCmd){ const seg=[c,""]; cur.push(seg); for(const ch of t){ seg[1]+=ch; render(shown,true); await sleep(28+Math.random()*30);} }
+        else { cur.push([c,t]); render(shown,true); await sleep(c==="m"?240:520); }
+      }
+      await sleep(line[0][1].includes("ACCESS")||line[0][0]==="r"?900:300);
+    }
+    render(shown,true); await sleep(5200);
   }
 }
 
-/* ---------- wire up ---------- */
-$$("[data-enroll]").forEach(b=>b.addEventListener("click",()=>openDlg(null)));
-$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>{ const t=b.dataset.copy; const o=b.textContent; try{navigator.clipboard.writeText(t);}catch(e){} b.textContent=tx("copied"); setTimeout(()=>b.textContent=o,1400); }));
-$("#dClose").addEventListener("click",()=>dlg.close());
-dlg.addEventListener("click",e=>{ if(e.target===dlg) dlg.close(); });
-$("#applyBtn").addEventListener("click",applyCoupon);
-$("#fCoupon").addEventListener("keydown",e=>{ if(e.key==="Enter"){e.preventDefault();applyCoupon();} });
-["fName","fWa","fRef"].forEach(id=>$("#"+id).addEventListener("input",renderMethod));
-$$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{ lang=b.dataset.lang; try{localStorage.setItem("cc-lang",lang);}catch(e){} applyText(); }));
-
-/* referral from link: https://cyber-center.github.io/?ref=NAME */
-try{
-  const r = new URLSearchParams(location.search).get("ref");
-  if (r && /^[A-Za-z0-9_-]{1,30}$/.test(r)) $("#fRef").value = r;
-}catch(e){}
-
-$("#footWa").href = "https://wa.me/" + SITE.whatsapp;
-$("#footMail").href = "mailto:" + SITE.email; $("#footMail").textContent = SITE.email;
-$("#yr").textContent = new Date().getFullYear();
-
-/* Course structured data for search engines (no ratings, so nothing is claimed that is not real) */
-(function(){
-  const s = document.createElement("script"); s.type="application/ld+json";
-  s.textContent = JSON.stringify({"@context":"https://schema.org","@type":"Course",name:"Complete Cyber Security Course",
-    description:"Learn how social media accounts and websites get hacked and how to protect them, with ethical hacking basics, website security and incident response.",
-    provider:{"@type":"Organization",name:"Cyber Center",sameAs:SITE.url},
-    offers:{"@type":"Offer",price:String(FULL),priceCurrency:SITE.currency,category:"Paid",url:SITE.url}});
-  document.head.append(s);
+/* ---------- matrix rain ---------- */
+(function rain(){
+  const cv=$("#rain"), ctx=cv.getContext("2d"); let w,h,cols,drops,run=true,last=0;
+  const chars="01ABCDEF<>/{}[]$#%".split("");
+  function size(){ const r=cv.parentElement.getBoundingClientRect(); w=cv.width=r.width; h=cv.height=r.height; cols=Math.ceil(w/18); drops=Array.from({length:cols},()=>Math.random()*h/18); }
+  size(); addEventListener("resize",size);
+  function draw(t){
+    if(run && t-last>55){ last=t;
+      ctx.fillStyle="rgba(8,13,20,.14)"; ctx.fillRect(0,0,w,h);
+      ctx.font="14px JetBrains Mono, monospace";
+      for(let i=0;i<cols;i++){
+        ctx.fillStyle=Math.random()>.97?"#bff6ff":"rgba(34,211,238,.55)";
+        ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);
+        if(drops[i]*18>h && Math.random()>.975) drops[i]=0; drops[i]++;
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+  if(reduce){ for(let k=0;k<30;k++){ ctx.fillStyle="rgba(34,211,238,.25)"; ctx.fillText(chars[k%chars.length],Math.random()*w,Math.random()*h);} return; }
+  new IntersectionObserver(e=>{run=e[0].isIntersecting}).observe(cv.parentElement);
+  requestAnimationFrame(draw);
 })();
 
-applyText();
-setInterval(tick,1000);
+/* ---------- ticker ---------- */
+(function(){
+  const items=[["b","BLOCKED","fake login page: faceb00k-secure-login.example"],["s","SECURED","two-factor login enabled on Instagram"],["a","ALERT","same password found on 3 accounts"],["s","PATCHED","outdated WordPress plugin updated"],["b","BLOCKED","suspicious login from unknown device"],["a","ALERT","unknown app has access to your page"],["s","RECOVERED","hacked page restored, attacker removed"],["b","BLOCKED","phishing link in direct message"],["s","SECURED","admin roles reviewed on business page"],["a","ALERT","session left open on a shared computer"]];
+  const html=items.map(([c,l,t])=>`<span><b class="${c}">[${l}]</b> ${t}</span>`).join("");
+  $("#tickRun").innerHTML = html+html;
+})();
+
+/* ---------- risk check ---------- */
+const ans = Array(QUIZ.length).fill(null);
+(function(){
+  const box=$("#qs");
+  QUIZ.forEach((q,i)=>{
+    const yes=el("button",{type:"button","aria-pressed":"false",text:"Yes"}), no=el("button",{type:"button","aria-pressed":"false",text:"No"});
+    const set=v=>{ans[i]=v; yes.setAttribute("aria-pressed",v===true); no.setAttribute("aria-pressed",v===false); gauge();};
+    yes.addEventListener("click",()=>set(true)); no.addEventListener("click",()=>set(false));
+    box.append(el("div",{class:"q"},el("p",{text:q}),el("div",{class:"yn",role:"group","aria-label":"Answer"},yes,no)));
+  });
+})();
+function gauge(){
+  const answered=ans.filter(a=>a!==null).length, score=ans.filter(a=>a===true).length;
+  const arc=$("#gArc"), len=283;
+  arc.style.strokeDashoffset = len - len*(score/QUIZ.length);
+  $("#gNum").textContent = score;
+  let lvl="Answer the questions", txt="Your result appears here as you answer.", col="var(--cyan)";
+  if(answered){
+    if(score<=1){lvl="Lower risk";col="var(--mint)";txt="You already do some things right. The course helps you close the remaining gaps and handle an attack calmly."}
+    else if(score<=3){lvl="Medium risk";col="var(--amber)";txt="A few common weak spots are open. Modules 2 and 4 cover most of them."}
+    else {lvl="High risk";col="var(--red)";txt="Several common ways in are open. Start with Modules 2, 3 and 4 to close them."}
+    if(answered<QUIZ.length) txt += " ("+answered+" of "+QUIZ.length+" answered)";
+  }
+  arc.style.stroke=col; $("#gLvl").textContent=lvl; $("#gLvl").style.color=col; $("#gTxt").textContent=txt;
+}
+
+/* ---------- attack tabs ---------- */
+(function(){
+  const tabs=$("#tabs");
+  function show(i){
+    const a=ATTACKS[i];
+    $$("button",tabs).forEach((b,j)=>b.setAttribute("aria-selected",j===i));
+    ["n1","n2","n3","n4"].forEach((id,k)=>$("#"+id).textContent=a.n[k]);
+    $("#aSteps").textContent=""; a.a.forEach(s=>$("#aSteps").append(el("li",{text:s})));
+    $("#dText").textContent=a.d;
+  }
+  ATTACKS.forEach((a,i)=>{ const b=el("button",{type:"button",role:"tab","aria-selected":"false",text:a.t}); b.addEventListener("click",()=>show(i)); tabs.append(b); });
+  show(0);
+})();
+
+/* ---------- static lists ---------- */
+(function(){
+  const out=$("#out");
+  OUTCOMES.forEach(o=>out.append(el("div",{class:"card rv"},
+    (()=>{const d=el("div",{class:"ic"});d.innerHTML='<svg viewBox="0 0 24 24"><path d="'+o.i+'"/></svg>';return d})(),
+    el("h3",{text:o.h}),el("p",{text:o.p}))));
+  const g=$("#goalList");
+  GOALS.forEach(x=>{ const p=el("p",{},document.createTextNode(x.a+" ")); x.m.forEach((m,i)=>{p.append(el("a",{href:"#mod"+m,onclick:()=>{const d=$("#mod"+m);if(d)d.open=true},text:"Module "+m})); if(i<x.m.length-1)p.append(document.createTextNode(", "))}); g.append(el("div",{class:"goal rv"},el("q",{text:x.q}),p)); });
+  const mods=$("#mods");
+  MODULES.forEach((m,i)=>{ mods.append(el("details",{class:"mod",id:"mod"+(i+1)},
+    el("summary",{},el("span",{class:"id",text:"module_"+pad(i+1)}),el("h3",{text:m.t}),el("span",{class:"kind "+m.k,text:m.kt}),el("span",{class:"pm","aria-hidden":"true"})),
+    el("div",{class:"body"},el("p",{text:m.d}),el("ul",{},...m.l.map(t=>el("li",{text:t})))))); });
+  mods.firstElementChild.open=true;
+  const rg=$("#revGrid"); REVIEWS.forEach(r=>rg.append(el("figure",{class:"rev"},el("p",{text:"“"+r.text+"”"}),el("footer",{},el("b",{text:r.name}),document.createTextNode(r.place||"")))));
+  const has=REVIEWS.length>0; $("#reviews").hidden=!has; $("#navRev").hidden=!has;
+  const pg=$("#pGrid");
+  PAYMENT_METHODS.forEach(m=>pg.append(el("div",{class:"pcard rv"},el("div",{class:"hd"},el("h3",{text:m.name}),el("span",{class:"bd",text:m.badge})),el("ol",{},...m.steps.map(s=>el("li",{text:s}))),el("button",{class:"btn",type:"button",onclick:()=>openDlg(m.id)},"Pay with "+m.name))));
+  const af=$("#after"); AFTER.forEach(([b,s])=>af.append(el("li",{},el("b",{text:b}),el("span",{text:s}))));
+  const fq=$("#faqList"); FAQ.forEach(([q,a])=>fq.append(el("details",{},el("summary",{text:q}),el("p",{text:a}))));
+  if(SITE.email){const f=$("#footMail");f.hidden=false;f.href="mailto:"+SITE.email;f.textContent=SITE.email;}
+  $("#yr").textContent=new Date().getFullYear();
+})();
+
+/* ---------- enroll dialog ---------- */
+const dlg=$("#dlg"), st={coupon:null,method:null,order:""};
+const total=()=>st.coupon?Math.round(FULL*(1-st.coupon.percent/100)):FULL;
+const newOrder=()=>"CC-"+Date.now().toString(36).toUpperCase().slice(-4)+Math.random().toString(36).slice(2,5).toUpperCase();
+function openDlg(methodId){
+  st.method = methodId ? PAYMENT_METHODS.find(m=>m.id===methodId) : null;
+  $("#dForm").hidden=false; $("#dDone").hidden=true; $("#eMsg").textContent="";
+  renderMethods(); renderSum(); dlg.showModal();
+}
+function renderMethods(){
+  const pm=$("#pm"); pm.textContent="";
+  PAYMENT_METHODS.forEach(m=>{ const i=el("input",{type:"radio",name:"pm",value:m.id}); if(st.method&&st.method.id===m.id)i.checked=true; i.addEventListener("change",()=>{st.method=m;renderSum()}); pm.append(el("label",{},i,el("span",{text:m.name}),el("small",{text:m.badge}))); });
+}
+function renderSum(){
+  const s=$("#sum"); s.textContent="";
+  s.append(el("div",{},el("span",{text:"Course price"}),el("span",{text:money(FULL)})));
+  if(st.coupon) s.append(el("div",{class:"disc"},el("span",{text:"Coupon "+st.coupon.code+" ("+st.coupon.percent+"%)"}),el("span",{text:"−"+money(FULL-total())})));
+  s.append(el("div",{class:"tot"},el("span",{text:"Total"}),el("strong",{text:money(total())})));
+}
+function applyCoupon(){
+  const raw=$("#fCoupon").value.trim().toUpperCase(), m=$("#cMsg"); m.className="msg";
+  const c=COUPONS.find(c=>c.code===raw);
+  if(!raw){m.textContent="Enter a coupon code first.";m.classList.add("bad");return}
+  if(!c){st.coupon=null;m.textContent="This coupon code is not valid.";m.classList.add("bad")}
+  else if(c.ends&&Date.now()>new Date(c.ends).getTime()){st.coupon=null;m.textContent="This coupon has expired.";m.classList.add("bad")}
+  else{st.coupon=c;m.textContent="Coupon applied. You save "+money(FULL-Math.round(FULL*(1-c.percent/100)))+".";m.classList.add("ok")}
+  renderSum();
+}
+function copyText(t,btn){const o=btn.textContent;try{navigator.clipboard.writeText(t)}catch(e){}btn.textContent="Copied";setTimeout(()=>btn.textContent=o,1400)}
+
+async function submitOrder(info){
+  const body=new FormData();
+  const msg = "Hi "+info.name+", thank you for your order "+info.order+" for the Complete Cyber Security Course. We will email your course access within "+SITE.accessTime+" after your payment is confirmed. Keep your payment receipt. Cyber Center";
+  const f={_subject:"New enrollment: "+info.name+" ("+info.order+")",_template:"table",_captcha:"false",_autoresponse:msg,name:info.name,email:info.email,order:info.order,course:"Complete Cyber Security Course",method:info.method,coupon:info.coupon||"none",referral:info.ref||"none",amount_usd:info.amount};
+  Object.entries(f).forEach(([k,v])=>body.append(k,v));
+  if(ENROLL_FORM_URL){ try{ const r=await fetch(ENROLL_FORM_URL,{method:"POST",body,headers:{Accept:"application/json"}}); return r.ok?"sent":"failed"; }catch(e){ return "failed"; } }
+  if(SITE.email){ return "mailto"; }
+  return "none";
+}
+
+$("#goBtn").addEventListener("click", async ()=>{
+  const name=$("#fName").value.trim(), email=$("#fMail").value.trim(), ref=$("#fRef").value.trim().replace(/[^A-Za-z0-9_-]/g,"");
+  const em=$("#eMsg"); em.textContent="";
+  if(!name){em.textContent="Please enter your full name.";$("#fName").focus();return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){em.textContent="Please enter a valid email address.";$("#fMail").focus();return}
+  if(!st.method){em.textContent="Please choose how you want to pay.";return}
+  st.order=newOrder();
+  const amt=total(), m=st.method;
+  let url=(m.url||"").replace(/\{AMOUNT\}/g,encodeURIComponent(amt)).replace(/\{ORDER\}/g,encodeURIComponent(st.order));
+  const ok=url&&!/REPLACE/i.test(url);
+  if(ok) window.open(url,"_blank","noopener");          // open inside the click so pop-up blockers allow it
+  const btn=$("#goBtn"); btn.disabled=true; btn.textContent="Saving your order...";
+  const res=await submitOrder({name,email,order:st.order,method:m.name,coupon:st.coupon&&st.coupon.code,ref,amount:amt});
+  btn.disabled=false; btn.textContent="Continue to secure payment";
+  showDone({name,email,url,ok,res,amt,m});
+});
+
+function showDone({name,email,url,ok,res,amt,m}){
+  const d=$("#dDone"); d.textContent="";
+  const okSvg='<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
+  const top=el("div",{class:"done"}); const ic=el("div",{class:"ok"}); ic.innerHTML=okSvg;
+  top.append(ic, el("h3",{text:"Order received, "+name.split(" ")[0]}), el("p",{text:"Your order number"}), el("div",{class:"order",text:st.order}));
+  d.append(top);
+  const steps=el("ol",{});
+  steps.append(
+    el("li",{text:ok?"Complete your "+money(amt)+" payment on the "+m.name+" page we just opened.":"Payment page link is not set yet (see owner note)."}),
+    el("li",{text:"Keep your payment receipt. Quote order "+st.order+" if you contact us."}),
+    el("li",{text:"We email your course access to "+email+" within "+SITE.accessTime+" after payment is confirmed."})
+  );
+  d.append(steps);
+  if(ok) d.append(el("a",{class:"btn ghost full",target:"_blank",rel:"noopener noreferrer",href:url,style:"margin-top:12px"},"Payment page did not open? Click here"));
+  if(res==="sent") d.append(el("p",{class:"safe",text:"A confirmation email is on its way to "+email+"."}));
+  if(res==="failed") d.append(el("p",{class:"warn",text:"We could not save your order automatically. Please contact us on live chat with your order number and email so we can confirm your enrollment."}));
+  if(res==="mailto") d.append(el("a",{class:"btn ghost full",style:"margin-top:10px",href:"mailto:"+SITE.email+"?subject="+encodeURIComponent("Order "+st.order)+"&body="+encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nOrder: "+st.order+"\nMethod: "+m.name+"\nAmount: "+money(amt)+(st.coupon?"\nCoupon: "+st.coupon.code:"")+"\nTransaction ID/receipt: ")},"Email us your receipt"));
+  if(res==="none") d.append(el("p",{class:"warn",text:"Owner note: set ENROLL_FORM_URL (or your support email) so new orders are sent to you. See UPLOAD-GUIDE.md."}));
+  if(!ok) d.append(el("p",{class:"warn",text:"Owner note: replace the REPLACE payment link in PAYMENT_METHODS before publishing."}));
+  d.append(el("button",{class:"btn ghost full",type:"button",style:"margin-top:12px",onclick:()=>dlg.close()},"Close"));
+  $("#dForm").hidden=true; d.hidden=false; dlg.scrollTo(0,0);
+}
+
+/* ---------- live chat ---------- */
+(function(){
+  const cfg=LIVE_CHAT;
+  if(cfg.propertyId){
+    window.Tawk_API=window.Tawk_API||{}; window.Tawk_LoadStart=new Date();
+    const s=document.createElement("script"); s.async=true; s.src="https://embed.tawk.to/"+cfg.propertyId+"/"+(cfg.widgetId||"default"); s.charset="UTF-8"; s.setAttribute("crossorigin","*"); document.head.append(s);
+    $("#chatBtn").hidden=true;
+    window.openChat=()=>{ try{window.Tawk_API.maximize()}catch(e){} };
+  } else {
+    const body=$("#chatBody"), btn=$("#chatBtn"), panel=$("#chatPanel");
+    body.append(el("p",{text:"Have a question about the course? Live chat will be online here soon."}), el("p",{class:"warn",text:"Owner note: connect Tawk.to by adding your IDs to LIVE_CHAT. See UPLOAD-GUIDE.md."}));
+    if(SITE.email) body.append(el("p",{style:"margin-top:10px"},document.createTextNode("Or email "),el("a",{href:"mailto:"+SITE.email,style:"color:var(--cyan)",text:SITE.email})));
+    const toggle=o=>{panel.hidden=!o; btn.setAttribute("aria-expanded",o)};
+    btn.addEventListener("click",()=>toggle(panel.hidden)); $("#chatClose").addEventListener("click",()=>toggle(false));
+    window.openChat=()=>toggle(true);
+  }
+  $$("[data-open-chat]").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();window.openChat()}));
+})();
+
+/* ---------- decrypt-in headings ---------- */
+const GLYPH="01#$%&*<>/\\|=+-";
+function scramble(n){
+  const full=n.textContent; n.setAttribute("aria-label",full);
+  if(reduce){return}
+  let f=0,total=22; const id=setInterval(()=>{
+    f++; const keep=Math.floor(full.length*f/total);
+    n.textContent=full.split("").map((c,i)=>i<keep||c===" "?c:GLYPH[Math.floor(Math.random()*GLYPH.length)]).join("");
+    if(f>=total){clearInterval(id);n.textContent=full}
+  },32);
+}
+
+/* ---------- reveal + count-up ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return; const n=e.target; io.unobserve(n);
+  if(n.hasAttribute("data-scramble")) scramble(n);
+  if(n.classList.contains("rv")) n.classList.add("in");
+  if(n.id==="qs"||n.classList.contains("gauge")) n.classList.add("in");
+}),{threshold:.15});
+$$(".rv,[data-scramble]").forEach(n=>io.observe(n));
+if(reduce) $$(".rv").forEach(n=>n.classList.add("in"));
+
+$$("[data-count]").forEach(n=>{
+  const to=+n.dataset.count, plus=n.dataset.plus?"+":""; if(reduce){n.textContent=to+plus;return}
+  const o=new IntersectionObserver(es=>{ if(!es[0].isIntersecting)return; o.disconnect(); const t0=performance.now(); (function s(t){const p=Math.min(1,(t-t0)/1200);n.textContent=Math.round(to*(1-Math.pow(1-p,3)))+(p===1?plus:"");if(p<1)requestAnimationFrame(s)})(t0)});
+  o.observe(n);
+});
+
+/* ---------- sticky CTA, wiring ---------- */
+const hero=$(".hero");
+new IntersectionObserver(e=>$("#sticky").classList.toggle("show",!e[0].isIntersecting)).observe(hero);
+$$("[data-enroll]").forEach(b=>b.addEventListener("click",()=>openDlg(null)));
+$$("[data-copy]").forEach(b=>b.addEventListener("click",()=>copyText(b.dataset.copy,b)));
+$("#dClose").addEventListener("click",()=>dlg.close());
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+$("#applyBtn").addEventListener("click",applyCoupon);
+$("#fCoupon").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();applyCoupon()}});
+try{const r=new URLSearchParams(location.search).get("ref"); if(r&&/^[A-Za-z0-9_-]{1,30}$/.test(r)) $("#fRef").value=r;}catch(e){}
+
+/* Course structured data (no ratings, so nothing is claimed that is not real) */
+(function(){const s=document.createElement("script");s.type="application/ld+json";
+s.textContent=JSON.stringify({"@context":"https://schema.org","@type":"Course",name:"Complete Cyber Security Course",description:"Learn how social media accounts and websites get hacked and how to protect them, with ethical hacking basics, website security and incident response.",provider:{"@type":"Organization",name:"Cyber Center",sameAs:SITE.url},offers:{"@type":"Offer",price:String(FULL),priceCurrency:SITE.currency,category:"Paid",url:SITE.url}});document.head.append(s)})();
+
+renderPrice(); tick(); setInterval(tick,1000); terminal();
 </script>
 </body>
 </html>
