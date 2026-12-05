@@ -278,7 +278,7 @@ footer.f small{display:block;width:100%;border-top:1px solid var(--line);padding
 .warn{background:#2a1218;border:1px solid var(--red);color:#ffc9ce;padding:11px 13px;font-size:14.5px;border-radius:5px;margin-top:10px}
 
 /* ===== dialog ===== */
-dialog{border:1px solid #2f6f86;background:var(--ink);color:var(--text);padding:0;width:min(620px,100% - 24px);max-height:calc(100vh - 24px);margin:auto;border-radius:10px;box-shadow:0 30px 100px -10px #000,0 0 0 1px rgba(34,211,238,.15);overflow:auto}
+dialog{border:1px solid #2f6f86;background:var(--ink);color:var(--text);padding:0;width:min(900px,100% - 24px);max-height:calc(100vh - 24px);margin:auto;border-radius:10px;box-shadow:0 30px 100px -10px #000,0 0 0 1px rgba(34,211,238,.15);overflow:auto}
 dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
 .dh{display:flex;justify-content:space-between;gap:16px;padding:20px 24px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--ink);z-index:2}
 .dh h2{font:800 23px/1.2 var(--display);letter-spacing:-.02em}
@@ -288,6 +288,11 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
 .db h3{font:700 14.5px/1.3 var(--mono);color:var(--cyan);margin:22px 0 10px}
 .db h3:first-child{margin-top:0}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dgrid{display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:start}
+.dgrid .side{position:sticky;top:84px}
+.terms{display:flex;gap:10px;align-items:flex-start;margin:16px 0 6px;font-size:14.5px;color:#c3d3e0}.terms input{margin-top:4px;width:18px;height:18px;accent-color:var(--cyan);flex:none}.terms a{color:var(--cyan)}
+.done{max-width:560px;margin-inline:auto}
+@media (max-width:760px){.dgrid{grid-template-columns:1fr}.dgrid .side{position:static}}
 .fld{display:grid;gap:6px;margin-bottom:12px;align-content:start}
 .fld label{font-weight:700;font-size:15px}
 .fld input{font:400 16px var(--body);padding:12px 13px;border:1.5px solid #2a4157;background:#080d14;color:var(--text);border-radius:5px;width:100%}
@@ -525,7 +530,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
         <p class="psub" id="pSub"></p>
         <div class="cpn"><span>Use code</span><button class="chip" type="button" data-copy="DEC2026" id="priceCode"></button></div>
         <button class="btn full" type="button" data-enroll>Enroll now</button>
-        <p class="safe" style="margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center">Pay by bank transfer or Payoneer.</p>
+        <p class="safe" style="margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center">Card, online banking (OTP) and Payoneer.</p>
       </div>
     </div>
   </div>
@@ -536,7 +541,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
   <div class="wrap">
     <div class="tag">secure_checkout</div>
     <h2 class="sec" data-scramble>Two ways to pay</h2>
-    <p class="sub">Pick the one that suits you. Pay by bank transfer or Payoneer. Card details are never entered on this site.</p>
+    <p class="sub">Pick the one that suits you. Bank and card details are entered only on the secure payment page, never on this site. Your bank confirms with an OTP.</p>
     <div class="pgrid" id="pGrid"></div>
     <h3 style="font:800 24px var(--display);margin-top:48px;letter-spacing:-.02em">What happens after you pay</h3>
     <ol class="after rv" id="after"></ol>
@@ -582,7 +587,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
     <div>
       <p style="margin-top:0">Questions? <a href="#" data-open-chat>Start a live chat</a><br><a id="footMail" href="#" hidden></a></p>
     </div>
-    <small>&copy; <span id="yr"></span> Cyber Center. All rights reserved.</small>
+    <small>&copy; <span id="yr"></span> Cyber Center. All rights reserved. <a href="terms.html">Terms and Conditions</a></small>
   </div>
 </footer>
 
@@ -603,12 +608,18 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
     <button class="x" type="button" id="dClose" aria-label="Close">&times;</button>
   </div>
   <div class="db" id="dForm">
+   <div class="dgrid">
+    <div>
     <h3>1. YOUR DETAILS</h3>
     <div class="row2">
       <div class="fld"><label for="fName">Full name</label><input id="fName" autocomplete="name" required></div>
       <div class="fld"><label for="fMail">Email address</label><input id="fMail" type="email" autocomplete="email" required></div>
     </div>
-    <div class="fld"><small>Your course access and order confirmation are sent to this email.</small></div>
+    <div class="row2">
+      <div class="fld"><label for="fPhone">Phone number (with country code)</label><input id="fPhone" type="tel" autocomplete="tel" placeholder="+880 1XXX XXXXXX" required></div>
+      <div class="fld"><label for="fCity">City</label><input id="fCity" autocomplete="address-level2" required></div>
+    </div>
+    <div class="fld"><small>Your course access and order confirmation are sent to your email.</small></div>
     <h3>2. COUPON AND REFERRAL</h3>
     <div class="row2">
       <div class="fld"><label for="fCoupon">Coupon code</label>
@@ -618,10 +629,16 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
     </div>
     <h3>3. CHOOSE HOW TO PAY</h3>
     <div class="pm2" id="pm" role="radiogroup" aria-label="Payment method"></div>
-    <div class="sum" id="sum" aria-live="polite"></div>
-    <div class="msg bad" id="eMsg" aria-live="assertive" style="margin-top:12px"></div>
-    <button class="btn full" type="button" id="goBtn" style="margin-top:6px">Continue to payment</button>
-    <p class="safe">Card details are never entered on this site.</p>
+    </div>
+    <div class="side">
+      <h3 style="margin-top:0">PAYMENT DETAILS</h3>
+      <div class="sum" id="sum" aria-live="polite" style="margin-top:0"></div>
+      <label class="terms"><input type="checkbox" id="fTerms"><span>I have read and agree to the <a href="terms.html" target="_blank" rel="noopener">Terms and Conditions</a>.</span></label>
+      <div class="msg bad" id="eMsg" aria-live="assertive" style="margin-top:8px"></div>
+      <button class="btn full" type="button" id="goBtn" style="margin-top:6px">Continue to payment</button>
+      <p class="safe">Bank and card details are never entered on this site. You pay on your payment provider's secure page.</p>
+    </div>
+   </div>
   </div>
   <div class="db" id="dDone" hidden></div>
 </dialog>
@@ -632,7 +649,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
    ===================================================================== */
 const SITE = {
   url: "https://cyber-center.github.io/",
-  email: "",                 // support email. Leave "" until you create it, then add it here.
+  email: "cforcybercenter@gmail.com",   // support email (shown in footer and chat)
   currency: "USD",
   accessTime: "24 hours"     // how fast you promise to send access after payment
 };
@@ -662,9 +679,10 @@ const LIVE_CHAT = { propertyId: "6b140df6d67b0c3cfeefd903", widgetId: "1k935d2ol
    A method with a url opens a hosted payment page that you create in your provider dashboard.
    In url you can use {AMOUNT} (final price in USD) and {ORDER} (order number). */
 const PAYMENT_METHODS = [
-  { id:"bank", name:"Bank transfer", badge:"Bangladesh", manual:true, showBank:true,
-    doText:"After you transfer, reply to our confirmation email (or message us on live chat) with your receipt or transaction ID.",
-    steps:["Select Bank transfer and enter your details.","You get an order number and our bank account details on screen.","Transfer the money, then send us your receipt or transaction ID."] },
+  { id:"bank", name:"Card or online banking", badge:"Bangladesh",
+    url:"https://REPLACE-WITH-GATEWAY-PAYMENT-LINK.example/",          // full price link ($2,990)
+    urlCoupon:"https://REPLACE-WITH-GATEWAY-DISCOUNT-LINK.example/",   // price after coupon ($2,093). Leave "" if the gateway handles coupons itself.
+    steps:["Select Card or online banking and enter your details.","You are taken to your payment provider's secure page.","Enter your bank or card details there. Your bank sends you an OTP to confirm, then you get a receipt."] },
   { id:"payoneer", name:"Payoneer", badge:"International", manual:true,
     what:"a Payoneer payment request", doText:"Open the Payoneer request we email you and pay it inside your Payoneer account.",
     steps:["Select Payoneer and enter your details.","You get an order number. We email you a Payoneer payment request for the exact amount.","Pay the request inside Payoneer. Payoneer emails you a receipt."] }
@@ -672,17 +690,6 @@ const PAYMENT_METHODS = [
 
 /* REVIEWS: add REAL feedback from real students (with their permission). Empty = section stays hidden.
    Example: { name:"Student name", place:"City or role", text:"What they said." } */
-/* Bank transfer details. Shown ONLY on the confirmation screen after a customer picks Bank transfer.
-   Note: anything in this file can be read by anyone who views the page source. */
-const BANK_DETAILS = {
-  "Account holder":"MD SUKUR ALI",
-  "Bank":"NATIONAL BANK LTD",
-  "Branch":"Narayanganj",
-  "Account type":"Personal",
-  "Account number":"1010005330040",
-  "Routing number":""        // add your routing number here when you have it
-};
-
 const REVIEWS = [
 ];
 
@@ -749,7 +756,7 @@ const FAQ = [
  ["Will this teach me to hack other people's accounts?","No. You learn how attacks work so you can stop them. Practice happens in labs and on accounts and systems you own. Accessing someone else's account or website without permission is illegal, and we do not teach it."],
  ["How does the 30% discount work?","Enter the code DEC2026 when you enroll. It works until the countdown on this page reaches zero. After that, the regular price applies."],
  ["How do I get access after paying?","After your payment is confirmed, we email your course access to the address you entered. This usually happens within "+SITE.accessTime+"."],
- ["What payment methods can I use?","Bank transfer (Bangladesh) and Payoneer. After you enroll, we send you the exact payment details by email."],
+ ["What payment methods can I use?","Card or online banking (your bank confirms with an OTP on the secure payment page), and Payoneer (we email you a payment request)."],
  ["Can I use a referral code?","Yes. If someone referred you, enter their code in the referral box when you enroll, or open the link they shared."],
  ["How long is the course and how are classes run?","The course runs for 60 days, with about 2 hours per class. Class length depends on the topic."],
  ["Is there a refund?","Edit this answer with your own refund policy."]
@@ -952,7 +959,7 @@ function copyText(t,btn){const o=btn.textContent;try{navigator.clipboard.writeTe
 async function submitOrder(info){
   const body=new FormData();
   const msg = "Hi "+info.name+", thank you for your order "+info.order+" for the Complete Cyber Security Course ("+info.method+", "+money(info.amount)+"). "+(info.manual?"We will email you the payment details shortly. ":"")+"We will email your course access within "+SITE.accessTime+" after your payment is confirmed. Keep your payment receipt. Cyber Center";
-  const f={_subject:"New enrollment: "+info.name+" ("+info.order+")",_template:"table",_captcha:"false",_autoresponse:msg,name:info.name,email:info.email,order:info.order,course:"Complete Cyber Security Course",method:info.method,manual_payment:info.manual?"YES: reply to customer with bank details":"no",coupon:info.coupon||"none",referral:info.ref||"none",amount_usd:info.amount};
+  const f={_subject:"New enrollment: "+info.name+" ("+info.order+")",_template:"table",_captcha:"false",_autoresponse:msg,name:info.name,email:info.email,phone:info.phone,city:info.city,terms_accepted:"yes",order:info.order,course:"Complete Cyber Security Course",method:info.method,manual_payment:info.manual?"YES: reply to customer with bank details":"no",coupon:info.coupon||"none",referral:info.ref||"none",amount_usd:info.amount};
   Object.entries(f).forEach(([k,v])=>body.append(k,v));
   if(ENROLL_FORM_URL){ try{ const r=await fetch(ENROLL_FORM_URL,{method:"POST",body,headers:{Accept:"application/json"}}); return r.ok?"sent":"failed"; }catch(e){ return "failed"; } }
   if(SITE.email){ return "mailto"; }
@@ -964,15 +971,20 @@ $("#goBtn").addEventListener("click", async ()=>{
   const em=$("#eMsg"); em.textContent="";
   if(!name){em.textContent="Please enter your full name.";$("#fName").focus();return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){em.textContent="Please enter a valid email address.";$("#fMail").focus();return}
+  const phone=$("#fPhone").value.trim(), city=$("#fCity").value.trim();
+  if(!/^\+?[0-9][0-9 \-()]{6,18}$/.test(phone)){em.textContent="Please enter a valid phone number with country code.";$("#fPhone").focus();return}
+  if(!city){em.textContent="Please enter your city.";$("#fCity").focus();return}
   if(!st.method){em.textContent="Please choose how you want to pay.";return}
+  if(!$("#fTerms").checked){em.textContent="Please agree to the Terms and Conditions to continue.";return}
   st.order=newOrder();
   const amt=total(), m=st.method;
   let url=(m.url||"").replace(/\{AMOUNT\}/g,encodeURIComponent(amt)).replace(/\{ORDER\}/g,encodeURIComponent(st.order));
   const manual=!!m.manual;
+  if(!manual && st.coupon && m.urlCoupon) url=(m.urlCoupon||"").replace(/\{AMOUNT\}/g,encodeURIComponent(amt)).replace(/\{ORDER\}/g,encodeURIComponent(st.order));
   const ok=!manual&&url&&!/REPLACE/i.test(url);
-  if(ok) window.open(url,"_blank","noopener");          // open inside the click so pop-up blockers allow it
+  if(ok){ const w=window.open(url,"ccpay","popup=yes,width=520,height=760,noopener"); if(!w) window.open(url,"_blank","noopener"); }          // open inside the click so pop-up blockers allow it
   const btn=$("#goBtn"); btn.disabled=true; btn.textContent="Saving your order...";
-  const res=await submitOrder({name,email,order:st.order,method:m.name,coupon:st.coupon&&st.coupon.code,ref,amount:amt,manual});
+  const res=await submitOrder({name,email,phone,city,order:st.order,method:m.name,coupon:st.coupon&&st.coupon.code,ref,amount:amt,manual});
   btn.disabled=false; btn.textContent="Continue to payment";
   showDone({name,email,url,ok,res,amt,m,manual});
 });
@@ -985,20 +997,12 @@ function showDone({name,email,url,ok,res,amt,m,manual}){
   d.append(top);
   const steps=el("ol",{});
   steps.append(
-    el("li",{text:manual?(m.showBank?"Transfer "+money(amt)+" (we confirm the exact BDT amount by email) to the account below, and write order "+st.order+" as the reference.":"We are sending you "+(m.what||"the "+m.name+" details")+" for the exact amount ("+money(amt)+") by email to "+email+". Check your spam folder too."):ok?"Complete your "+money(amt)+" payment on the "+m.name+" page we just opened.":"Payment page link is not set yet (see owner note)."}),
+    el("li",{text:manual?"We are sending you "+(m.what||"the "+m.name+" details")+" for the exact amount ("+money(amt)+") by email to "+email+". Check your spam folder too.":ok?"Complete your "+money(amt)+" payment on the "+m.name+" page we just opened.":"Payment page link is not set yet (see owner note)."}),
     el("li",{text:manual?(m.doText||"Make the transfer, then reply to that email with your receipt or transaction ID.")+" Quote order "+st.order+".":"Keep your payment receipt. Quote order "+st.order+" if you contact us."}),
     el("li",{text:"We email your course access to "+email+" within "+SITE.accessTime+" after payment is confirmed."})
   );
   d.append(steps);
-  if(manual&&m.showBank){
-    const box=el("div",{class:"sum",style:"margin:14px 0"});
-    Object.entries(BANK_DETAILS).filter(([k,v])=>v).forEach(([k,v])=>{
-      const b=el("button",{class:"chip",type:"button",style:"margin-left:10px",text:"Copy"});
-      b.addEventListener("click",()=>copyText(v,b));
-      box.append(el("div",{},el("span",{text:k}),el("span",{style:"font-family:var(--mono);font-weight:700;text-align:right"},document.createTextNode(v),b)));
-    });
-    d.append(box);
-  }
+
   if(ok) d.append(el("a",{class:"btn ghost full",target:"_blank",rel:"noopener noreferrer",href:url,style:"margin-top:12px"},"Payment page did not open? Click here"));
   if(res==="sent") d.append(el("p",{class:"safe",text:"A confirmation email is on its way to "+email+"."}));
   if(res==="failed") d.append(el("p",{class:"warn",text:"We could not save your order automatically. Please contact us on live chat with your order number and email so we can confirm your enrollment."}));
