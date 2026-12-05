@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Complete Cyber Security Course | Cyber Center</title>
-<meta name="description" content="Learn how hackers take over Facebook, Instagram, TikTok accounts and websites, and how to stop them. A complete hands-on cyber security course by Cyber Center. Limited-time 30% discount.">
+<meta name="description" content="A 60-day course. Learn how hackers take over Facebook, Instagram, TikTok accounts and websites, and how to stop them. A complete hands-on cyber security course by Cyber Center. Limited-time 30% discount.">
 <link rel="canonical" href="https://cyber-center.github.io/">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -360,7 +360,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
 <!-- ALERT + COUNTDOWN -->
 <div class="alert" role="region" aria-label="Security alert and limited-time offer">
   <div class="wrap">
-    <div class="msg"><span class="dot" aria-hidden="true"></span><span>Fake login pages and reused passwords are two of the most common ways accounts get taken over.</span></div>
+    <div class="msg"><span class="dot" aria-hidden="true"></span><span><b>Protect yourself from harassment and account takeover.</b> A 60-day course, about 2 hours per class.</span></div>
     <div class="cdm"><span>30% off ends in</span><span class="t" id="barT" role="timer"></span><button class="chip" type="button" data-copy="DEC2026" id="barCode"></button></div>
   </div>
 </div>
@@ -390,7 +390,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
       </div>
       <div class="facts">
         <div><b data-count="10">10</b><span>modules</span></div>
-        <div><b data-count="60" data-plus="1">60+</b><span>hours of lessons and labs</span></div>
+        <div><b data-count="60">60</b><span>days, about 2 hours per class</span></div>
         <div><b data-count="4">4</b><span>platforms: Facebook, Instagram, TikTok, websites</span></div>
       </div>
     </div>
@@ -506,7 +506,8 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
       <div class="l">
         <h3>Complete Cyber Security Course</h3>
         <ul>
-          <li>10 modules, 60+ hours of lessons and labs</li>
+          <li>60 days of classes, about 2 hours each (varies by topic)</li>
+          <li>10 modules, from basics to labs</li>
           <li>Facebook, Instagram, TikTok and website security</li>
           <li>Account recovery plan you can follow</li>
           <li>Ethical hacking and web testing in safe labs</li>
@@ -524,7 +525,7 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
         <p class="psub" id="pSub"></p>
         <div class="cpn"><span>Use code</span><button class="chip" type="button" data-copy="DEC2026" id="priceCode"></button></div>
         <button class="btn full" type="button" data-enroll>Enroll now</button>
-        <p class="safe" style="margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center">Secure checkout. International cards and Payoneer.</p>
+        <p class="safe" style="margin-top:12px;font-size:13.5px;color:var(--muted);text-align:center">Pay by bank transfer or Payoneer.</p>
       </div>
     </div>
   </div>
@@ -534,8 +535,8 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
 <section class="alt" id="payment">
   <div class="wrap">
     <div class="tag">secure_checkout</div>
-    <h2 class="sec" data-scramble>Two ways to pay. Both are secure.</h2>
-    <p class="sub">Pick the one that suits you. Your payment is handled on the payment provider's own secure page, so we never see your card details.</p>
+    <h2 class="sec" data-scramble>Two ways to pay</h2>
+    <p class="sub">Pick the one that suits you. Pay by bank transfer or Payoneer. Card details are never entered on this site.</p>
     <div class="pgrid" id="pGrid"></div>
     <h3 style="font:800 24px var(--display);margin-top:48px;letter-spacing:-.02em">What happens after you pay</h3>
     <ol class="after rv" id="after"></ol>
@@ -619,8 +620,8 @@ dialog::backdrop{background:rgba(4,8,13,.78);backdrop-filter:blur(3px)}
     <div class="pm2" id="pm" role="radiogroup" aria-label="Payment method"></div>
     <div class="sum" id="sum" aria-live="polite"></div>
     <div class="msg bad" id="eMsg" aria-live="assertive" style="margin-top:12px"></div>
-    <button class="btn full" type="button" id="goBtn" style="margin-top:6px">Continue to secure payment</button>
-    <p class="safe">You pay on the provider's secure page. We never see your card details.</p>
+    <button class="btn full" type="button" id="goBtn" style="margin-top:6px">Continue to payment</button>
+    <p class="safe">Card details are never entered on this site.</p>
   </div>
   <div class="db" id="dDone" hidden></div>
 </dialog>
@@ -656,19 +657,32 @@ const ENROLL_FORM_URL = "";
    Embed URL looks like https://embed.tawk.to/PROPERTY_ID/WIDGET_ID */
 const LIVE_CHAT = { propertyId: "", widgetId: "default" };
 
-/* Payment methods. Each opens a hosted payment page that you create in your provider dashboard.
+/* Payment methods. A method with manual:true opens no page: the order email goes to you and you reply with
+   the account details (keeps your bank number out of the public page source).
+   A method with a url opens a hosted payment page that you create in your provider dashboard.
    In url you can use {AMOUNT} (final price in USD) and {ORDER} (order number). */
 const PAYMENT_METHODS = [
-  { id:"card", name:"Card or online banking", badge:"International",
-    url:"https://REPLACE-WITH-YOUR-CARD-PAYMENT-LINK.example/",
-    steps:["Select Card or online banking and enter your details.","You are taken to a secure checkout page.","Pay with your card or online banking. Your receipt is emailed to you."] },
-  { id:"payoneer", name:"Payoneer", badge:"International",
-    url:"https://REPLACE-WITH-YOUR-PAYONEER-PAYMENT-LINK.example/",
-    steps:["Select Payoneer and enter your details.","You are taken to Payoneer's secure payment page.","Complete the payment there. Payoneer emails you a receipt."] }
+  { id:"bank", name:"Bank transfer", badge:"Bangladesh", manual:true, showBank:true,
+    doText:"After you transfer, reply to our confirmation email (or message us on live chat) with your receipt or transaction ID.",
+    steps:["Select Bank transfer and enter your details.","You get an order number and our bank account details on screen.","Transfer the money, then send us your receipt or transaction ID."] },
+  { id:"payoneer", name:"Payoneer", badge:"International", manual:true,
+    what:"a Payoneer payment request", doText:"Open the Payoneer request we email you and pay it inside your Payoneer account.",
+    steps:["Select Payoneer and enter your details.","You get an order number. We email you a Payoneer payment request for the exact amount.","Pay the request inside Payoneer. Payoneer emails you a receipt."] }
 ];
 
 /* REVIEWS: add REAL feedback from real students (with their permission). Empty = section stays hidden.
    Example: { name:"Student name", place:"City or role", text:"What they said." } */
+/* Bank transfer details. Shown ONLY on the confirmation screen after a customer picks Bank transfer.
+   Note: anything in this file can be read by anyone who views the page source. */
+const BANK_DETAILS = {
+  "Account holder":"MD SUKUR ALI",
+  "Bank":"NATIONAL BANK LTD",
+  "Branch":"Narayanganj",
+  "Account type":"Personal",
+  "Account number":"1010005330040",
+  "Routing number":""        // add your routing number here when you have it
+};
+
 const REVIEWS = [
 ];
 
@@ -735,8 +749,9 @@ const FAQ = [
  ["Will this teach me to hack other people's accounts?","No. You learn how attacks work so you can stop them. Practice happens in labs and on accounts and systems you own. Accessing someone else's account or website without permission is illegal, and we do not teach it."],
  ["How does the 30% discount work?","Enter the code DEC2026 when you enroll. It works until the countdown on this page reaches zero. After that, the regular price applies."],
  ["How do I get access after paying?","After your payment is confirmed, we email your course access to the address you entered. This usually happens within "+SITE.accessTime+"."],
- ["What payment methods can I use?","Card or online banking, and Payoneer. Both open the provider's own secure payment page."],
+ ["What payment methods can I use?","Bank transfer (Bangladesh) and Payoneer. After you enroll, we send you the exact payment details by email."],
  ["Can I use a referral code?","Yes. If someone referred you, enter their code in the referral box when you enroll, or open the link they shared."],
+ ["How long is the course and how are classes run?","The course runs for 60 days, with about 2 hours per class. Class length depends on the topic."],
  ["Is there a refund?","Edit this answer with your own refund policy."]
 ];
 /* ===================================================================== */
@@ -936,8 +951,8 @@ function copyText(t,btn){const o=btn.textContent;try{navigator.clipboard.writeTe
 
 async function submitOrder(info){
   const body=new FormData();
-  const msg = "Hi "+info.name+", thank you for your order "+info.order+" for the Complete Cyber Security Course. We will email your course access within "+SITE.accessTime+" after your payment is confirmed. Keep your payment receipt. Cyber Center";
-  const f={_subject:"New enrollment: "+info.name+" ("+info.order+")",_template:"table",_captcha:"false",_autoresponse:msg,name:info.name,email:info.email,order:info.order,course:"Complete Cyber Security Course",method:info.method,coupon:info.coupon||"none",referral:info.ref||"none",amount_usd:info.amount};
+  const msg = "Hi "+info.name+", thank you for your order "+info.order+" for the Complete Cyber Security Course ("+info.method+", "+money(info.amount)+"). "+(info.manual?"We will email you the payment details shortly. ":"")+"We will email your course access within "+SITE.accessTime+" after your payment is confirmed. Keep your payment receipt. Cyber Center";
+  const f={_subject:"New enrollment: "+info.name+" ("+info.order+")",_template:"table",_captcha:"false",_autoresponse:msg,name:info.name,email:info.email,order:info.order,course:"Complete Cyber Security Course",method:info.method,manual_payment:info.manual?"YES: reply to customer with bank details":"no",coupon:info.coupon||"none",referral:info.ref||"none",amount_usd:info.amount};
   Object.entries(f).forEach(([k,v])=>body.append(k,v));
   if(ENROLL_FORM_URL){ try{ const r=await fetch(ENROLL_FORM_URL,{method:"POST",body,headers:{Accept:"application/json"}}); return r.ok?"sent":"failed"; }catch(e){ return "failed"; } }
   if(SITE.email){ return "mailto"; }
@@ -953,15 +968,16 @@ $("#goBtn").addEventListener("click", async ()=>{
   st.order=newOrder();
   const amt=total(), m=st.method;
   let url=(m.url||"").replace(/\{AMOUNT\}/g,encodeURIComponent(amt)).replace(/\{ORDER\}/g,encodeURIComponent(st.order));
-  const ok=url&&!/REPLACE/i.test(url);
+  const manual=!!m.manual;
+  const ok=!manual&&url&&!/REPLACE/i.test(url);
   if(ok) window.open(url,"_blank","noopener");          // open inside the click so pop-up blockers allow it
   const btn=$("#goBtn"); btn.disabled=true; btn.textContent="Saving your order...";
-  const res=await submitOrder({name,email,order:st.order,method:m.name,coupon:st.coupon&&st.coupon.code,ref,amount:amt});
-  btn.disabled=false; btn.textContent="Continue to secure payment";
-  showDone({name,email,url,ok,res,amt,m});
+  const res=await submitOrder({name,email,order:st.order,method:m.name,coupon:st.coupon&&st.coupon.code,ref,amount:amt,manual});
+  btn.disabled=false; btn.textContent="Continue to payment";
+  showDone({name,email,url,ok,res,amt,m,manual});
 });
 
-function showDone({name,email,url,ok,res,amt,m}){
+function showDone({name,email,url,ok,res,amt,m,manual}){
   const d=$("#dDone"); d.textContent="";
   const okSvg='<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>';
   const top=el("div",{class:"done"}); const ic=el("div",{class:"ok"}); ic.innerHTML=okSvg;
@@ -969,17 +985,26 @@ function showDone({name,email,url,ok,res,amt,m}){
   d.append(top);
   const steps=el("ol",{});
   steps.append(
-    el("li",{text:ok?"Complete your "+money(amt)+" payment on the "+m.name+" page we just opened.":"Payment page link is not set yet (see owner note)."}),
-    el("li",{text:"Keep your payment receipt. Quote order "+st.order+" if you contact us."}),
+    el("li",{text:manual?(m.showBank?"Transfer "+money(amt)+" (we confirm the exact BDT amount by email) to the account below, and write order "+st.order+" as the reference.":"We are sending you "+(m.what||"the "+m.name+" details")+" for the exact amount ("+money(amt)+") by email to "+email+". Check your spam folder too."):ok?"Complete your "+money(amt)+" payment on the "+m.name+" page we just opened.":"Payment page link is not set yet (see owner note)."}),
+    el("li",{text:manual?(m.doText||"Make the transfer, then reply to that email with your receipt or transaction ID.")+" Quote order "+st.order+".":"Keep your payment receipt. Quote order "+st.order+" if you contact us."}),
     el("li",{text:"We email your course access to "+email+" within "+SITE.accessTime+" after payment is confirmed."})
   );
   d.append(steps);
+  if(manual&&m.showBank){
+    const box=el("div",{class:"sum",style:"margin:14px 0"});
+    Object.entries(BANK_DETAILS).filter(([k,v])=>v).forEach(([k,v])=>{
+      const b=el("button",{class:"chip",type:"button",style:"margin-left:10px",text:"Copy"});
+      b.addEventListener("click",()=>copyText(v,b));
+      box.append(el("div",{},el("span",{text:k}),el("span",{style:"font-family:var(--mono);font-weight:700;text-align:right"},document.createTextNode(v),b)));
+    });
+    d.append(box);
+  }
   if(ok) d.append(el("a",{class:"btn ghost full",target:"_blank",rel:"noopener noreferrer",href:url,style:"margin-top:12px"},"Payment page did not open? Click here"));
   if(res==="sent") d.append(el("p",{class:"safe",text:"A confirmation email is on its way to "+email+"."}));
   if(res==="failed") d.append(el("p",{class:"warn",text:"We could not save your order automatically. Please contact us on live chat with your order number and email so we can confirm your enrollment."}));
   if(res==="mailto") d.append(el("a",{class:"btn ghost full",style:"margin-top:10px",href:"mailto:"+SITE.email+"?subject="+encodeURIComponent("Order "+st.order)+"&body="+encodeURIComponent("Name: "+name+"\nEmail: "+email+"\nOrder: "+st.order+"\nMethod: "+m.name+"\nAmount: "+money(amt)+(st.coupon?"\nCoupon: "+st.coupon.code:"")+"\nTransaction ID/receipt: ")},"Email us your receipt"));
   if(res==="none") d.append(el("p",{class:"warn",text:"Owner note: set ENROLL_FORM_URL (or your support email) so new orders are sent to you. See UPLOAD-GUIDE.md."}));
-  if(!ok) d.append(el("p",{class:"warn",text:"Owner note: replace the REPLACE payment link in PAYMENT_METHODS before publishing."}));
+  if(!ok&&!manual) d.append(el("p",{class:"warn",text:"Owner note: replace the REPLACE payment link in PAYMENT_METHODS before publishing."}));
   d.append(el("button",{class:"btn ghost full",type:"button",style:"margin-top:12px",onclick:()=>dlg.close()},"Close"));
   $("#dForm").hidden=true; d.hidden=false; dlg.scrollTo(0,0);
 }
